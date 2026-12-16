@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>English Spur — Online English Training Academy</title>
+<meta name="description" content="Spoken English, Grammar, Vocabulary & Communication training. Since 2020." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<!-- Scripts for PDF Generation -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { 
+      brand: 'var(--color-brand)', 
+      accent: 'var(--color-accent)', 
+      dark: 'var(--color-dark)' 
+    },
+    fontFamily: { sans: ['Inter','Hind Siliguri','sans-serif'] },
+    boxShadow: {
+      'premium': '0 10px 40px -10px var(--color-shadow)',
+      'premium-hover': '0 20px 50px -10px var(--color-shadow-hover)',
+      'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+    },
+    animation: {
+      'float': 'float 6s ease-in-out infinite',
+      'blob': 'blob 7s infinite',
+    },
+    keyframes: {
+      float: {
+        '0%, 100%': { transform: 'translateY(0)' },
+        '50%': { transform: 'translateY(-15px)' },
+      },
+      blob: {
+        '0%': { transform: 'translate(0px, 0px) scale(1)' },
+        '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+        '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+        '100%': { transform: 'translate(0px, 0px) scale(1)' },
+      }
+    }
+  }}}
+</script>
+<style>
+  /* CSS Variables for Theme Switcher */
+  :root {
+    --color-brand: #059669;
+    --color-accent: #10B981;
+    --color-dark: #064E3B;
+    --color-bg: #f8fafc;
+    --color-hero-bg: #022c22;
+    --color-shadow: rgba(5, 150, 105, 0.15);
+    --color-shadow-hover: rgba(5, 150, 105, 0.3);
+  }
+
+  body[data-theme="ocean"] {
+    --color-brand: #0284c7;
+    --color-accent: #06b6d4;
+    --color-dark: #082f49;
+    --color-bg: #f0f9ff;
+    --color-hero-bg: #082f49;
+    --color-shadow: rgba(2, 132, 199, 0.15);
+    --color-shadow-hover: rgba(2, 132, 199, 0.3);
+  }
+
+  body[data-theme="sunset"] {
+    --color-brand: #ea580c;
+    --color-accent: #f59e0b;
+    --color-dark: #431407;
+    --color-bg: #fffbf5;
+    --color-hero-bg: #431407;
+    --color-shadow: rgba(234, 88, 12, 0.15);
+    --color-shadow-hover: rgba(234, 88, 12, 0.3);
+  }
+
+  body[data-theme="midnight"] {
+    --color-brand: #34d399;
+    --color-accent: #38bdf8;
+    --color-dark: #020617;
+    --color-bg: #0f172a;
+    --color-hero-bg: #020617;
+    --color-shadow: rgba(52, 211, 153, 0.15);
+    --color-shadow-hover: rgba(52, 211, 153, 0.3);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter','Hind Siliguri',sans-serif; background-color: var(--color-bg); overflow-x: hidden; transition: background-color 0.4s ease; }
+  
+  /* Dark Theme specific overrides */
+  body[data-theme="midnight"] .bg-white { background-color: #1e293b !important; border-color: #334155 !important; }
+  body[data-theme="midnight"] .text-slate-800 { color: #f1f5f9 !important; }
+  body[data-theme="midnight"] .text-slate-600 { color: #cbd5e1 !important; }
+  body[data-theme="midnight"] .text-slate-500 { color: #94a3b8 !important; }
+  body[data-theme="midnight"] .glass { background: rgba(30, 41, 59, 0.7); border-color: rgba(255,255,255,0.1); }
+  body[data-theme="midnight"] .nav-tab { color: #cbd5e1; }
+  body[data-theme="midnight"] .nav-tab.active { background-color: rgba(52, 211, 153, 0.1) !important; color: var(--color-brand) !important; }
+  
+  .tab-content { display:none; }
+  .tab-content.active { display:block; animation:fadeIn .5s cubic-bezier(0.4, 0, 0.2, 1); }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  
+  .nav-tab {
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  .nav-tab.active {
+    color: var(--color-brand) !important;
+    background-color: var(--color-bg) !important;
+    font-weight: 800 !important;
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+  }
+
+  .lang-toggle .bn-active, .lang-toggle .en-active { display:none; }
+  body[data-lang="bn"] .lang-toggle .bn-active { display:inline; }
+  body[data-lang="en"] .lang-toggle .en-active { display:inline; }
+  body[data-lang="bn"] .i18n-en { display:none !important; }
+  body[data-lang="en"] .i18n-bn { display:none !important; }
+
+  /* Glassmorphism utility */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--color-bg); }
+  ::-webkit-scrollbar-thumb { background: var(--color-brand); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
+
+  /* --- DEMO FORM SPECIFIC CSS --- */
+  .demo-container { background: #ffffff; padding: 30px; border-radius: 16px; position: relative; width: 100%; margin: 0 auto; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); color: #0f172a; }
+  .brand-header { text-align: center; margin-bottom: 25px; border-bottom: 3px double #1e3a8a; padding-bottom: 15px; width: 100%; overflow: hidden; }
+  .brand-header h1 { color: #1e3a8a; font-size: 26px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 5px; text-transform: uppercase; }
+  .brand-header .academy-sub { color: #2563eb; font-size: 15px; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; }
+  .brand-header .contact-info { color: #475569; font-size: 13px; line-height: 1.5; }
+  .demo-badge-panel { background-color: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 15px; text-align: center; margin-bottom: 20px; }
+  .demo-badge-panel h2 { color: #1e3a8a; font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+  .meta-flex-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .meta-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 4px; }
+  .pill-id { color: #dc2626; background-color: #fee2e2; border: 1px solid #fca5a5; }
+  .pill-date { color: #16a34a; background-color: #f0fdf4; border: 1px solid #bbf7d0; }
+  .section-title { color: #2563eb; font-size: 15px; font-weight: 600; margin: 20px 0 10px 0; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; text-transform: uppercase; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .full-width { grid-column: span 2; }
+  .form-group { display: flex; flex-direction: column; margin-bottom: 5px; position: relative; }
+  .form-group label { font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+  .form-group input, .form-group select { padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; color: #0f172a; background-color: #f8fafc; outline: none; transition: all 0.3s ease; width: 100%; }
+  .conditional-wrapper { display: none; margin-top: 5px; width: 100%; }
+  .uppercase-input { text-transform: uppercase; }
+  .lowercase-input { text-transform: lowercase; }
+  .preference-card-stack { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .radio-card-option { display: flex; align-items: flex-start; gap: 10px; padding: 12px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; color: #334155; transition: background-color 0.2s; }
+  .radio-card-option input { width: auto; margin-top: 3px; cursor: pointer; }
+  .snapshot-text-view { display: none; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; color: #0f172a; background-color: #f8fafc; word-break: break-all; white-space: pre-wrap; min-height: 45px; font-weight: 600; }
+  
+  .snapshot-mode { width: 750px !important; max-width: 750px !important; padding: 20px 25px !important; background: #fff !important; }
+  .snapshot-mode .snapshot-text-view { display: block !important; padding: 6px 10px !important; min-height: 35px !important; font-size: 13px !important; margin-top: 2px !important; }
+  .snapshot-mode input, .snapshot-mode select, .snapshot-mode .preference-card-stack { display: none !important; }
+  .snapshot-mode .conditional-wrapper:not(.active-snapshot-field) .snapshot-text-view { display: none !important; }
+  .snapshot-mode .brand-header { margin-bottom: 10px !important; padding-bottom: 10px !important; }
+  .snapshot-mode .demo-badge-panel { padding: 10px !important; margin-bottom: 10px !important; }
+  .snapshot-mode .section-title { margin: 12px 0 6px 0 !important; font-size: 13px !important; }
+  .snapshot-mode .form-grid { gap: 8px !important; }
+  .snapshot-mode .form-group { margin-bottom: 0 !important; }
+  .snapshot-mode .form-group label { margin-bottom: 2px !important; font-size: 12px !important; }
+
+  .form-group input:focus, .form-group select:focus { border-color: #2563eb; background-color: #fff; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+  
+  @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .full-width { grid-column: span 1; }
+      .demo-container { padding: 20px 15px; }
+      .meta-flex-row { flex-direction: column; align-items: center; gap: 6px; }
+      .brand-header h1 { font-size: 22px; }
+  }
+
+/* ---- ENGLISH SPUR ANIMATED SPLASH SCREEN ---- */
+#es-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle at 50% 42%, #116B4E 0%, #073829 58%, #031C14 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  color: #FFFFFF;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#es-splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+.es-logo-stage {
+  position: relative;
+  width: 156px;
+  height: 156px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.es-logo-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px dashed rgba(212, 175, 55, 0.65);
+  animation: esOrbit 7.5s linear infinite;
+}
+.es-logo-ring-inner {
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(52, 211, 153, 0.45);
+  animation: esOrbitRev 11s linear infinite;
+}
+.es-logo-glow {
+  position: absolute;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,175,55,0.45) 0%, rgba(16,185,129,0.22) 55%, rgba(212,175,55,0) 75%);
+  animation: esPulseGlow 2.2s ease-in-out infinite;
+}
+.es-logo-card {
+  position: relative;
+  z-index: 2;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FDE68A;
+  box-shadow: 0 0 28px rgba(253, 230, 138, 0.55);
+  animation: esLogoFloat 3.4s ease-in-out infinite;
+}
+.es-logo-card img { width: 100%; height: 100%; object-fit: contain; }
+.es-sparkle {
+  position: absolute;
+  color: #FDE68A;
+  font-size: 16px;
+  z-index: 3;
+  animation: esTwinkle 1.6s ease-in-out infinite;
+}
+.es-splash-kicker {
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: #FDE68A;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.es-splash-title {
+  margin: 0;
+  font-size: clamp(1.65rem, 4.5vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  background: linear-gradient(90deg, #FDE68A 0%, #FFFFFF 48%, #34D399 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.es-splash-welcome {
+  margin: 8px 0 16px;
+  font-size: 1.05rem;
+  color: #ECFDF5;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.es-splash-bar-wrap {
+  width: min(260px, 78vw);
+  height: 5px;
+  background: rgba(255,255,255,0.16);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.es-splash-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #D4AF37, #FEF08A, #34D399);
+  border-radius: 999px;
+  animation: esLoadBar 1.3s ease-out forwards;
+}
+.es-enter-box {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: esFadeUp 0.45s ease forwards;
+}
+.es-enter-btn {
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 1.5px solid #FEF08A;
+  background: linear-gradient(135deg, #FDE68A 0%, #D4AF37 55%, #B4861C 100%);
+  color: #031C14;
+  font-weight: 800;
+  font-size: 0.96rem;
+  cursor: pointer;
+  box-shadow: 0 8px 26px rgba(212, 175, 55, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.es-enter-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(212, 175, 55, 0.58); }
+@keyframes esOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes esOrbitRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes esPulseGlow { 0%, 100% { transform: scale(0.92); opacity: 0.72; } 50% { transform: scale(1.16); opacity: 1; } }
+@keyframes esLogoFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.04); } }
+@keyframes esTwinkle { 0%, 100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.25); } }
+@keyframes esLoadBar { 0% { width: 10%; } 65% { width: 78%; } 100% { width: 100%; } }
+@keyframes esFadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+</style>
+</head>
+<body class="text-slate-800 antialiased" data-lang="bn" data-theme="emerald">
+
+<div id="es-splash" aria-label="English Spur Institute">
+  <div class="es-logo-stage">
+    <div class="es-logo-ring"></div>
+    <div class="es-logo-ring-inner"></div>
+    <div class="es-logo-glow"></div>
+    <span class="es-sparkle" style="top:8px;left:18px;animation-delay:0s;">✦</span>
+    <span class="es-sparkle" style="top:14px;right:14px;animation-delay:0.45s;">✦</span>
+    <span class="es-sparkle" style="bottom:14px;left:22px;animation-delay:0.9s;">✦</span>
+    <span class="es-sparkle" style="bottom:10px;right:20px;animation-delay:1.2s;">✦</span>
+    <div class="es-logo-card">
+      <img src="logo.png" alt="English Spur Logo" />
+    </div>
+  </div>
+  <div class="es-splash-kicker">স্বাগতম • WELCOME TO</div>
+  <h1 class="es-splash-title">ENGLISH SPUR INSTITUTE</h1>
+  <div class="es-splash-welcome">ইংলিশ স্পার ইনস্টিটিউটে স্বাগত</div>
+  <div class="es-splash-bar-wrap" id="es-splash-bar-wrap"><div class="es-splash-bar"></div></div>
+  <div class="es-enter-box" id="es-enter-box">
+    <button type="button" id="es-enter-btn" class="es-enter-btn">🚀 এক্সপ্লোর করুন / Explore →</button>
+  </div>
+</div>
+
+
+<!-- HEADER -->
+<header class="sticky top-0 z-50 glass shadow-sm border-b border-white/50 transition-all">
+  <!-- Row 1: Logo + Full-Fledged Desktop Navigation + Mobile Hamburger -->
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-6 py-2 flex items-center justify-between gap-2 sm:gap-3">
+    
+    <!-- Logo -->
+    <button onclick="switchTab('home')" class="flex items-center gap-1.5 sm:gap-2 shrink-0 group focus:outline-none min-w-0">
+      <img src="logo.png" alt="English Spur Logo" class="h-8 sm:h-9 w-auto object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-sm shrink-0">
+      <div class="text-left leading-[1.05] tracking-tight font-black">
+        <div class="text-[12px] sm:text-[13px] xl:text-[15px] text-slate-900 group-hover:text-brand transition whitespace-nowrap">ENGLISH <span class="text-brand group-hover:text-accent">SPUR</span></div>
+        <div class="text-[10px] sm:text-[11px] xl:text-[13px] text-brand group-hover:text-accent transition whitespace-nowrap">INSTITUTE</div>
+      </div>
+    </button>
+    
+    <!-- Desktop & Tablet Full-Fledged Navigation Bar -->
+    <nav class="hidden md:flex flex-1 justify-center items-center flex-wrap xl:flex-nowrap gap-0.5 lg:gap-1 bg-white/75 px-2.5 py-1 rounded-full border border-slate-200/70 shadow-inner">
+      <button class="nav-tab active text-[11px] lg:text-[12px] xl:text-[12.5px] font-semibold text-slate-600 hover:text-brand hover:bg-white px-2 lg:px-2.5 py-1 rounded-full transition whitespace-nowrap shrink-0" data-tab="home">Home</button>
+      <button class="nav-tab text-[11px] lg:text-[12px] xl:text-[12.5px] font-semibold text-slate-600 hover:text-brand hover:bg-white px-2 lg:px-2.5 py-1 rounded-full transition whitespace-nowrap shrink-0" data-tab="courses">Courses</button>
+      <button class="nav-tab text-[11px] lg:text-[12px] xl:text-[12.5px] font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 px-2 lg:px-2.5 py-1 rounded-full transition whitespace-nowrap shrink-0" data-tab="demo">Free Demo</button>
+      <a href="certificate.html" target="_blank" rel="noopener noreferrer" class="text-[11px] lg:text-[12px] xl:text-[12.5px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 lg:px-2.5 py-1 rounded-full transition whitespace-nowrap shrink-0">Certificate</a>
+      <button class="nav-tab text-[11px] lg:text-[12px] xl:text-[12.5px] font-semibold text-slate-600 hover:text-brand hover:bg-white px-2 lg:px-2.5 py-1 rounded-full transition whitespace-nowrap shrink-0" data-tab="gallery">Gallery</button>
+      <button class="nav-tab text-[11px] lg:text-[12px] xl:text-[12.5px] font-semibold text-slate-600 hover:text-brand hover:bg-white px-2 lg:px-2.5 py-1 rounded-full transition whitespace-nowrap shrink-0" data-tab="testimonials">Testimonials</button>
+      <a href="https://english-spur.github.io/student-review/" target="_blank" rel="noopener noreferrer" class="text-[11px] lg:text-[12px] xl:text-[12.5px] font-semibold text-slate-600 hover:text-brand hover:bg-white px-2 lg:px-2.5 py-1 rounded-full transition whitespace-nowrap shrink-0 inline-flex items-center gap-0.5">
+        <span>Reviews</span>
+        <svg class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+      <button class="nav-tab text-[11px] lg:text-[12px] xl:text-[12.5px] font-semibold text-slate-600 hover:text-brand hover:bg-white px-2 lg:px-2.5 py-1 rounded-full transition whitespace-nowrap shrink-0" data-tab="career">Career</button>
+      <button class="nav-tab text-[11px] lg:text-[12px] xl:text-[12.5px] font-semibold text-slate-600 hover:text-brand hover:bg-white px-2 lg:px-2.5 py-1 rounded-full transition whitespace-nowrap shrink-0" data-tab="donation">Donation</button>
+      <button class="nav-tab text-[11px] lg:text-[12px] xl:text-[12.5px] font-semibold text-slate-600 hover:text-brand hover:bg-white px-2 lg:px-2.5 py-1 rounded-full transition whitespace-nowrap shrink-0" data-tab="social">Social</button>
+      <button class="nav-tab text-[11px] lg:text-[12px] xl:text-[12.5px] font-semibold text-slate-600 hover:text-brand hover:bg-white px-2 lg:px-2.5 py-1 rounded-full transition whitespace-nowrap shrink-0" data-tab="portfolio">Portfolio</button>
+      <button class="nav-tab text-[11px] lg:text-[12px] xl:text-[12.5px] font-semibold text-slate-600 hover:text-brand hover:bg-white px-2 lg:px-2.5 py-1 rounded-full transition whitespace-nowrap shrink-0" data-tab="contact">Contact</button>
+    </nav>
+
+    <!-- Mobile Quick Home + Hamburger (<768px only) -->
+    <div class="md:hidden flex items-center gap-1.5 shrink-0">
+      <button id="mobileHeaderHomeBtn" type="button" onclick="switchTab('home')" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl bg-brand text-white text-xs font-bold shadow-sm hover:brightness-110 transition" aria-label="Back to Home">
+        <span>🏠</span><span class="bn-active">হোম</span><span class="en-active">Home</span>
+      </button>
+      <button id="mobileMenuBtn" class="p-2 rounded-xl border border-slate-200 bg-white/80 text-slate-800 hover:bg-slate-50 transition focus:outline-none shadow-sm shrink-0" aria-label="Toggle Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Row 2: Centered Utility Bar (Theme Switcher + Language Toggle + Dual Audio Guide Play/Pause) -->
+  <div class="border-t border-slate-200/50 bg-white/45 py-1.5 px-3">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
+      
+      <!-- Theme Switcher -->
+      <div class="relative">
+        <button id="themeToggle" class="p-1.5 sm:p-2 rounded-full border border-emerald-200 bg-white/85 text-emerald-900 hover:bg-emerald-50 transition shadow-sm" aria-label="Toggle Theme">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+        </button>
+        <div id="themeMenu" class="hidden absolute left-0 sm:left-1/2 sm:-translate-x-1/2 top-full mt-2 w-40 bg-white rounded-xl shadow-xl border border-slate-100 overflow-hidden z-50">
+          <button onclick="setTheme('emerald')" class="w-full text-left px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-emerald-50 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> Emerald</button>
+          <button onclick="setTheme('ocean')" class="w-full text-left px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-emerald-50 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-sky-500"></span> Ocean</button>
+          <button onclick="setTheme('sunset')" class="w-full text-left px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-emerald-50 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-orange-500"></span> Sunset</button>
+          <button onclick="setTheme('midnight')" class="w-full text-left px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-emerald-50 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-slate-800"></span> Midnight</button>
+        </div>
+      </div>
+
+      <!-- Language Toggle -->
+      <button id="langToggle" class="lang-toggle px-3 py-1 sm:py-1.5 text-xs font-bold rounded-full border border-slate-200 bg-white/85 text-slate-800 hover:bg-slate-50 transition whitespace-nowrap shadow-sm">
+        <span class="bn-active">বাংলা</span><span class="en-active">EN</span>
+      </button>
+
+      <!-- Dual Audio Guide Controls -->
+      <div class="flex items-center gap-1 bg-white/90 border border-emerald-200 rounded-full px-1.5 py-1 shadow-sm" id="es-audio-widget" title="Website Audio Guide">
+        <button type="button" id="es-audio-toggle" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-600 text-white hover:bg-emerald-700 transition flex items-center gap-1 whitespace-nowrap">
+          <span id="es-audio-icon">🔊</span><span id="es-audio-label">গাইড</span>
+        </button>
+        <button type="button" id="es-audio-bn-btn" class="px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-900 hover:bg-emerald-200 transition whitespace-nowrap" title="বাংলা গাইড শুনুন">বাং</button>
+        <button type="button" id="es-audio-en-btn" class="px-2 py-0.5 text-xs font-bold rounded-full text-slate-600 hover:bg-slate-200 transition whitespace-nowrap" title="Listen in English">EN</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Mobile Menu Drawer (Mobile <768px only, with Dual Audio Guide Switcher) -->
+  <div id="mobileMenu" class="hidden md:hidden absolute inset-x-0 top-full z-50 bg-white/95 backdrop-blur-xl border-b-2 border-slate-200 shadow-2xl px-4 py-4 space-y-1.5 max-h-[calc(100vh-4.5rem)] overflow-y-auto">
+    <div class="flex items-center justify-between gap-2 p-2.5 mb-2 rounded-xl bg-emerald-50 border border-emerald-200">
+      <span class="text-xs font-bold text-emerald-900">🎧 অডিও গাইড (Audio Guide)</span>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="document.getElementById('es-audio-bn-btn')?.click()" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">🔊 বাংলা</button>
+        <button type="button" onclick="document.getElementById('es-audio-en-btn')?.click()" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-white text-emerald-900 border border-emerald-300 hover:bg-emerald-100">🔊 English</button>
+      </div>
+    </div>
+    <button class="nav-tab active block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-50" data-tab="home">Home</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-50" data-tab="courses">Courses</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-orange-700 bg-orange-50 hover:bg-orange-100" data-tab="demo">Free Demo</button>
+    <a href="certificate.html" target="_blank" rel="noopener noreferrer" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100">Certificate</a>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-50" data-tab="gallery">Gallery</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-50" data-tab="testimonials">Testimonials</button>
+    <a href="https://english-spur.github.io/student-review/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-slate-100">
+      <span>Reviews</span>
+      <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+    </a>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-50" data-tab="career">Career</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-50" data-tab="donation">Donation</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-50" data-tab="social">Social</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-50" data-tab="portfolio">Portfolio</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-50" data-tab="contact">Contact</button>
+    <div class="pt-2">
+      <a href="https://english-spur.github.io/Official-Website/index.html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-full px-4 py-3 rounded-xl text-sm font-bold text-white bg-brand hover:brightness-110 shadow-sm">
+        About English Spur
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- FLOATING HOME BUTTON -->
+<button id="floatHomeBtn" onclick="switchTab('home')" class="fixed bottom-5 right-5 z-40 bg-brand text-white px-4 py-3 rounded-full shadow-[0_10px_30px_var(--color-shadow-hover)] hover:brightness-110 hover:-translate-y-1 transition-all duration-300 opacity-0 pointer-events-none translate-y-10 flex items-center gap-2 font-bold text-sm group border border-white/25" title="Back to Home">
+  <svg class="w-5 h-5 group-hover:scale-110 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+  <span class="bn-active">মূল পেজ (Home)</span>
+  <span class="en-active">Back to Home</span>
+</button>
+
+<main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 min-h-screen relative z-10">
+
+  <!-- HOME TAB -->
+  <section id="tab-home" class="tab-content active">
+    
+    <!-- HERO SECTION -->
+    <div class="relative bg-dark rounded-[2rem] md:rounded-[3rem] overflow-hidden p-6 pb-20 sm:p-10 sm:pb-20 md:p-14 md:pb-24 lg:p-20 lg:pb-28 text-white shadow-2xl border border-white/10 transition-colors duration-500">
+      <!-- Animated Background Orbs -->
+      <div class="absolute top-0 right-0 w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] bg-brand/30 rounded-full mix-blend-screen filter blur-[100px] animate-blob"></div>
+      <div class="absolute bottom-0 left-0 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-accent/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-2000"></div>
+      
+      <div class="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center">
+        <div class="text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 glass-dark text-accent px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-[10px] sm:text-xs font-bold tracking-widest mb-6 sm:mb-8 shadow-inner border border-white/10">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent"></span>
+            </span>
+            SINCE 2020
+          </div>
+          
+          <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.1] mb-5 sm:mb-7 tracking-tight drop-shadow-lg">
+            <span class="i18n-bn">ইংরেজি ও আধুনিক স্কিলে <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-white">দক্ষ হোন</span></span>
+            <span class="i18n-en">Master English & <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-white">Modern Skills</span></span>
+          </h1>
+          
+          <p class="text-white/80 text-sm sm:text-base md:text-lg mb-8 sm:mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium">
+            <span class="i18n-bn">স্পোকেন ইংলিশ থেকে শুরু করে AI, ভাইব কোডিং, কম্পিউটার, গ্রাফিক্স ডিজাইন—সব বয়সের জন্য প্র্যাকটিক্যাল ও প্রফেশনাল ট্রেনিং।</span>
+            <span class="i18n-en">From Spoken English to AI, Vibe Coding, Computer, Graphics Design—practical & professional training for all ages.</span>
+          </p>
+          
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
+            <a href="https://english-spur.github.io/admission-site/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-gradient-to-r from-brand to-accent text-white font-black px-8 py-3.5 sm:py-4 rounded-2xl hover:scale-105 transition-transform duration-300 shadow-[0_0_40px_-10px_var(--color-shadow-hover)] flex items-center justify-center text-base sm:text-lg">
+              <span class="i18n-bn">ভর্তি হোন</span><span class="i18n-en">Join Now</span> 
+            </a>
+            <button onclick="switchTab('demo')" class="w-full sm:w-auto glass-dark text-white font-bold px-6 py-3.5 sm:py-4 rounded-2xl hover:bg-white/20 transition-all flex items-center justify-center gap-2 text-base sm:text-lg border border-white/20 hover:border-white/40">
+              <span class="i18n-bn">ফ্রি ডেমো বুক করুন</span><span class="i18n-en">Book A Free Demo Class</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Premium Image Collage (Smaller Images) -->
+        <div class="relative block mt-4 sm:mt-8 lg:mt-0 max-w-[280px] sm:max-w-sm mx-auto lg:max-w-md w-full h-[280px] sm:h-[340px] lg:h-[400px]">
+          <!-- Main Image -->
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop" alt="Students learning" class="absolute top-0 right-0 w-[70%] h-[75%] object-cover rounded-3xl shadow-2xl border-2 border-white/10 z-10 animate-float">
+          <!-- Secondary Image 1 -->
+          <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?q=80&w=600&auto=format&fit=crop" alt="Online class" class="absolute bottom-2 left-0 w-[55%] h-[55%] object-cover rounded-3xl shadow-2xl border-2 border-white/10 z-20 animate-float" style="animation-delay: 1s;">
+          <!-- Secondary Image 2 -->
+          <img src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?q=80&w=400&auto=format&fit=crop" alt="Graduation" class="absolute top-[15%] left-[5%] w-[35%] h-[40%] object-cover rounded-2xl shadow-xl border-2 border-white/10 z-0 animate-float" style="animation-delay: 2s;">
+          
+          <!-- Floating Badge (Fixed Overlap) -->
+          <div class="absolute -bottom-4 -right-2 sm:bottom-0 sm:right-0 glass p-2.5 sm:p-3 rounded-xl shadow-xl z-30 flex items-center gap-2 border border-white/40">
+             <div class="w-8 h-8 sm:w-9 sm:h-9 bg-gradient-to-br from-brand to-accent rounded-lg flex items-center justify-center text-sm sm:text-base shadow-inner text-white">🌟</div>
+             <div>
+                <p class="text-[11px] sm:text-xs font-black text-slate-800 leading-tight">Top Rated</p>
+                <p class="text-[9px] sm:text-[10px] text-slate-600 font-semibold leading-tight">Online Academy</p>
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOATING STATS CARDS (Moved up, made smaller) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6 -mt-12 sm:-mt-16 md:-mt-20 relative z-20 px-6 sm:px-12 md:px-20">
+      <div class="glass rounded-[1.2rem] p-4 md:p-6 text-center shadow-xl border border-white/60 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 group">
+        <div class="w-10 h-10 md:w-14 md:h-14 mx-auto bg-brand/10 rounded-xl flex items-center justify-center text-xl md:text-3xl mb-2 md:mb-3 shadow-inner group-hover:scale-110 transition-transform">🎓</div>
+        <div class="text-2xl md:text-3xl font-black text-slate-800">500+</div>
+        <div class="text-[10px] md:text-xs font-bold text-slate-500 mt-1 uppercase tracking-wider"><span class="i18n-bn">সফল শিক্ষার্থী</span><span class="i18n-en">Students</span></div>
+      </div>
+      <div class="glass rounded-[1.2rem] p-4 md:p-6 text-center shadow-xl border border-white/60 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 group">
+        <div class="w-10 h-10 md:w-14 md:h-14 mx-auto bg-brand/10 rounded-xl flex items-center justify-center text-xl md:text-3xl mb-2 md:mb-3 shadow-inner group-hover:scale-110 transition-transform">📅</div>
+        <div class="text-2xl md:text-3xl font-black text-slate-800">6+</div>
+        <div class="text-[10px] md:text-xs font-bold text-slate-500 mt-1 uppercase tracking-wider"><span class="i18n-bn">বছরের অভিজ্ঞতা</span><span class="i18n-en">Years Excellence</span></div>
+      </div>
+      <div class="glass rounded-[1.2rem] p-4 md:p-6 text-center shadow-xl border border-white/60 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 group">
+        <div class="w-10 h-10 md:w-14 md:h-14 mx-auto bg-brand/10 rounded-xl flex items-center justify-center text-xl md:text-3xl mb-2 md:mb-3 shadow-inner group-hover:scale-110 transition-transform">🎥</div>
+        <div class="text-2xl md:text-3xl font-black text-slate-800">4000+</div>
+        <div class="text-[10px] md:text-xs font-bold text-slate-500 mt-1 uppercase tracking-wider"><span class="i18n-bn">লাইভ ক্লাস</span><span class="i18n-en">Live Classes</span></div>
+      </div>
+    </div>
+
+    <!-- JOIN COMMUNITY BANNER (With Image) -->
+    <div class="mt-12 sm:mt-16 relative overflow-hidden bg-slate-900 rounded-[2rem] sm:rounded-[2.5rem] shadow-2xl group">
+      <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1200&auto=format&fit=crop" alt="Community" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-700">
+      <div class="absolute inset-0 bg-gradient-to-r from-dark/90 to-slate-900/80"></div>
+      <div class="relative z-10 p-6 sm:p-10 md:p-14 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8">
+        <div class="flex flex-col md:flex-row items-center gap-5 md:gap-6 text-center md:text-left">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 glass rounded-2xl flex items-center justify-center text-3xl sm:text-4xl shadow-lg shrink-0 transform rotate-3 group-hover:rotate-0 transition duration-300">🤝</div>
+          <div>
+            <h3 class="text-xl sm:text-2xl md:text-3xl font-black text-white drop-shadow-md"><span class="i18n-bn">আমাদের কমিউনিটিতে যোগ দিন</span><span class="i18n-en">Join Our Community</span></h3>
+            <p class="text-white/80 text-sm sm:text-base md:text-lg mt-2 font-medium"><span class="i18n-bn">ভবিষ্যতের সব আপডেট, ক্লাস ও টিপস সবার আগে পেতে যুক্ত থাকুন।</span><span class="i18n-en">Stay connected to get all future updates, classes & tips first.</span></p>
+          </div>
+        </div>
+        <a href="https://english-spur.github.io/Official-Website/whgroup.html" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto bg-white text-dark font-black px-8 py-3.5 sm:py-4 rounded-2xl hover:bg-slate-50 transition shadow-xl hover:shadow-2xl hover:scale-105 text-center shrink-0 flex items-center justify-center text-sm sm:text-base">
+          <span class="i18n-bn">যোগ দিন</span><span class="i18n-en">Join Now</span> 
+        </a>
+      </div>
+    </div>
+
+    <!-- OTHER SITES (APP LAUNCHER STYLE) -->
+    <div class="mt-14 sm:mt-20 mb-10">
+      <div class="flex items-center justify-between mb-6 sm:mb-8">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-800 tracking-tight"><span class="i18n-bn">আমাদের অন্যান্য সাইট এবং ওয়েব অ্যাপস</span><span class="i18n-en">Explore Our Ecosystem</span></h2>
+        <div class="h-1.5 flex-1 bg-gradient-to-r from-brand/30 to-transparent ml-6 rounded-full hidden sm:block"></div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6" id="homeSites"></div>
+    </div>
+
+  </section>
+
+  <!-- COURSES TAB (DYNAMIC FROM FIREBASE) -->
+  <section id="tab-courses" class="tab-content">
+    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-slate-800 mb-4"><span class="i18n-bn">আমাদের কোর্সসমূহ</span><span class="i18n-en">Our Courses</span></h2>
+      <p class="text-sm sm:text-base md:text-lg text-slate-500"><span class="i18n-bn">বাংলা-বান্ধব লাইভ ক্লাসে আত্মবিশ্বাসের সাথে ইংরেজি এবং অন্যান্য স্কিল শিখুন</span><span class="i18n-en">Learn English and Other Skills confidently with Bengali-friendly live classes</span></p>
+    </div>
+
+    <div class="max-w-6xl mx-auto">
+      <div id="coursesLoading" class="text-center py-16 text-slate-400 font-semibold animate-pulse">
+        <svg class="animate-spin mx-auto h-10 w-10 text-brand mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        কোর্স লোড হচ্ছে...
+      </div>
+      <div id="coursesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7"></div>
+    </div>
+
+    <div class="mt-12 sm:mt-16 grid md:grid-cols-2 gap-5 sm:gap-6 max-w-6xl mx-auto">
+      <a href="https://english-spur.github.io/admission-site/" target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden bg-gradient-to-br from-brand to-dark rounded-[2rem] p-8 sm:p-10 text-white hover:shadow-2xl hover:shadow-brand/40 hover:-translate-y-2 transition-all duration-300">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
+        <div class="relative z-10 flex flex-col h-full justify-between">
+          <div>
+            <div class="text-4xl sm:text-5xl mb-4 group-hover:scale-110 transition-transform origin-left drop-shadow-md">🎓</div>
+            <div class="font-black text-2xl sm:text-3xl mb-2 drop-shadow-md"><span class="i18n-bn">ভর্তি হতে চান?</span><span class="i18n-en">Want to Enroll?</span></div>
+            <div class="text-white/80 text-sm sm:text-base mt-2"><span class="i18n-bn">সব কোর্সের বিস্তারিত ও মূল্য দেখতে ভর্তি পেজে যান।</span><span class="i18n-en">Visit our admission site for full details.</span></div>
+          </div>
+          <div class="mt-6 flex items-center gap-2 text-sm sm:text-base font-bold bg-white/20 w-fit px-5 py-2.5 rounded-xl backdrop-blur-md border border-white/30 group-hover:bg-white/30 transition">
+            <span class="i18n-bn">Admission Site</span><span class="i18n-en">Visit Admission Site</span> 
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+        </div>
+      </a>
+      
+      <a href="https://english-spur.github.io/Official-Website/Digital%20Store.html" target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden bg-gradient-to-br from-accent to-brand rounded-[2rem] p-8 sm:p-10 text-white hover:shadow-2xl hover:shadow-accent/40 hover:-translate-y-2 transition-all duration-300">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
+        <div class="relative z-10 flex flex-col h-full justify-between">
+          <div>
+            <div class="text-4xl sm:text-5xl mb-4 group-hover:scale-110 transition-transform origin-left drop-shadow-md">🛒</div>
+            <div class="font-black text-2xl sm:text-3xl mb-2 drop-shadow-md"><span class="i18n-bn">ডিজিটাল অ্যাসেট স্টোর</span><span class="i18n-en">Digital Asset Store</span></div>
+            <div class="text-white/90 text-sm sm:text-base mt-2"><span class="i18n-bn">ই-বুক ও স্টাডি মেটেরিয়াল স্বল্প মুল্যে ডাউনলোড করুন।</span><span class="i18n-en">Download E-books & Study Materials.</span></div>
+          </div>
+          <div class="mt-6 flex items-center gap-2 text-sm sm:text-base font-bold bg-white/20 w-fit px-5 py-2.5 rounded-xl backdrop-blur-md border border-white/30 group-hover:bg-white/30 transition">
+            <span class="i18n-bn">স্টোরে যান</span><span class="i18n-en">Visit Store</span> 
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FREE DEMO TAB -->
+  <section id="tab-demo" class="tab-content">
+    <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+      <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mb-3">Book a Free Demo Class</h2>
+      <p class="text-sm sm:text-base text-slate-500"><span class="i18n-bn">ফর্মটি পূরণ করে আপনার ডেমো ক্লাসের সিট বুক করুন।</span><span class="i18n-en">Fill out the form to secure your demo class seat.</span></p>
+    </div>
+
+    <div class="max-w-3xl mx-auto bg-white rounded-[2rem] shadow-premium border border-slate-200 overflow-hidden">
+      <div class="demo-container" id="demo-registration-area">
+        <div class="brand-header">
+            <h1>English Spur</h1>
+            <div class="academy-sub">Online English Training Academy</div>
+            <div class="contact-info">
+                Kanaipur, Bantul, Bagnan, Howrah - 711312<br>
+                <div style="margin-top: 4px;"><strong>Contact:</strong> 9875340842 | <strong>E-mail:</strong> englishspur2020@gmail.com</div>
+            </div>
+        </div>
+
+        <form id="demoClassForm">
+            <div class="demo-badge-panel">
+                <h2>Free Demo Class Registration Form</h2>
+                <div class="meta-flex-row">
+                    <div class="meta-pill pill-id">Ticket No: <span id="dynamicFormId">Generating...</span></div>
+                    <div class="meta-pill pill-date">Date: <span id="dynamicRegDate">Locking...</span></div>
+                </div>
+            </div>
+            
+            <div class="section-title">Student Profile Details</div>
+            
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label for="full-name">Full Name *</label>
+                    <input type="text" id="full-name" class="uppercase-input" placeholder="ENTER YOUR FULL NAME" oninput="this.value = this.value.toUpperCase();" required>
+                    <div class="snapshot-text-view" id="view-full-name"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" class="lowercase-input" placeholder="student@example.com" oninput="this.value = this.value.toLowerCase();" required>
+                    <div class="snapshot-text-view" id="view-email" style="text-transform: lowercase;"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">WhatsApp Number *</label>
+                    <input type="tel" id="phone" placeholder="10 DIGIT NUMBER" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '');" required>
+                    <div class="snapshot-text-view" id="view-phone"></div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="occupation">What do you currently do? *</label>
+                    <select id="occupation" onchange="toggleConditionalOccupation(this.value)" required>
+                        <option value="" disabled selected>Select your current profile</option>
+                        <option value="STUDENT (SCHOOL)">STUDENT (SCHOOL)</option>
+                        <option value="STUDENT (COLLEGE / UNIVERSITY)">STUDENT (COLLEGE / UNIVERSITY)</option>
+                        <option value="JOB SEEKER">JOB SEEKER</option>
+                        <option value="WORKING PROFESSIONAL">WORKING PROFESSIONAL</option>
+                        <option value="BUSINESS OWNER">BUSINESS OWNER</option>
+                        <option value="HOUSEWIFE">HOUSEWIFE</option>
+                        <option value="OTHER">OTHER</option>
+                    </select>
+                    <div class="snapshot-text-view" id="view-occupation"></div>
+                    
+                    <div class="conditional-wrapper" id="other-occupation-wrapper">
+                        <div class="form-group" style="margin-top: 10px;">
+                            <label for="other-occupation-spec">Specify Occupation *</label>
+                            <input type="text" id="other-occupation-spec" class="uppercase-input" placeholder="PLEASE SPECIFY">
+                            <div class="snapshot-text-view" id="view-other-occupation-spec"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">Demo Session Preferences</div>
+            
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>Primary Reason for joining the Demo? *</label>
+                    <div class="preference-card-stack">
+                        <label class="radio-card-option">
+                            <input type="radio" name="reason" value="WANT TO EVALUATE SPOKEN ENGLISH INTERACTIVE TRAINING STYLE" required> WANT TO EVALUATE SPOKEN ENGLISH INTERACTIVE STYLE
+                        </label>
+                        <label class="radio-card-option">
+                            <input type="radio" name="reason" value="WANT TO UNDERSTAND ENGLISH GRAMMAR & FOUNDATION CURRICULUM"> WANT TO UNDERSTAND GRAMMAR & FOUNDATION
+                        </label>
+                        <label class="radio-card-option">
+                            <input type="radio" name="reason" value="WANT TO EXPERIENCE LIVE ONLINE CLASS TEACHING QUALITY"> WANT TO EXPERIENCE LIVE TEACHING QUALITY
+                        </label>
+                        <label class="radio-card-option">
+                            <input type="radio" name="reason" value="SEEKING PROFESSIONAL CAREER COUNSELING"> SEEKING CAREER COUNSELING
+                        </label>
+                    </div>
+                    <div class="snapshot-text-view" id="view-reason"></div>
+                </div>
+            </div>
+
+            <div class="section-title">Residential Address Details</div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="addr-village">Vill / City *</label>
+                    <input type="text" id="addr-village" class="uppercase-input" placeholder="VILLAGE / CITY" oninput="this.value = this.value.toUpperCase();" required>
+                    <div class="snapshot-text-view" id="view-addr-village"></div>
+                </div>
+                <div class="form-group">
+                    <label for="addr-po">Post Office *</label>
+                    <input type="text" id="addr-po" class="uppercase-input" placeholder="POST OFFICE" oninput="this.value = this.value.toUpperCase();" required>
+                    <div class="snapshot-text-view" id="view-addr-po"></div>
+                </div>
+                <div class="form-group">
+                    <label for="addr-ps">Police Station *</label>
+                    <input type="text" id="addr-ps" class="uppercase-input" placeholder="POLICE STATION" oninput="this.value = this.value.toUpperCase();" required>
+                    <div class="snapshot-text-view" id="view-addr-ps"></div>
+                </div>
+                <div class="form-group">
+                    <label for="addr-dist">District *</label>
+                    <input type="text" id="addr-dist" class="uppercase-input" placeholder="DISTRICT" oninput="this.value = this.value.toUpperCase();" required>
+                    <div class="snapshot-text-view" id="view-addr-dist"></div>
+                </div>
+                <div class="form-group">
+                    <label for="addr-pin">Pin Code *</label>
+                    <input type="text" id="addr-pin" placeholder="6 DIGIT PIN" maxlength="6" oninput="this.value = this.value.replace(/[^0-9]/g, '');" required>
+                    <div class="snapshot-text-view" id="view-addr-pin"></div>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="flex flex-col gap-3 mt-8 w-full" id="action-buttons-wrapper">
+                <button type="button" onclick="processForm('share')" id="btnShareWhatsApp" class="w-full bg-brand text-white font-bold py-4 px-4 rounded-xl hover:brightness-110 transition shadow-lg shadow-brand/30 flex items-center justify-center gap-2 text-sm sm:text-base">
+                    <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    <span>Share as PDF via WhatsApp</span>
+                </button>
+                
+                <button type="button" onclick="processForm('download')" id="btnDownloadOnly" class="w-full bg-slate-800 text-white font-bold py-4 px-4 rounded-xl hover:bg-slate-900 transition shadow-lg shadow-slate-500/30 flex items-center justify-center gap-2 text-sm sm:text-base">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <span>Download PDF Only</span>
+                </button>
+
+                <div class="guide-text mt-2 text-xs sm:text-sm text-slate-500 text-center bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    ℹ️ <strong>নির্দেশনা:</strong> <b>Share</b> বাটনে ক্লিক করলে সোজা হোয়াটসঅ্যাপ ওপেন হবে এবং ফাইল অ্যাটাচ হয়ে যাবে। <b>Download</b> বাটনে ক্লিক করলে শুধু ফাইলটি সেভ হবে।
+                </div>
+            </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY TAB -->
+  <section id="tab-gallery" class="tab-content">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mb-3">Gallery</h2>
+      <p class="text-sm sm:text-base text-slate-500"><span class="i18n-bn">আমাদের লাইভ ক্লাস ও ইভেন্টের কিছু মুহূর্ত</span><span class="i18n-en">Glimpses of our live classes and events</span></p>
+    </div>
+    
+    <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+    
+    <div id="galleryEmpty" class="hidden text-center py-20 bg-white rounded-[2rem] border-2 border-dashed border-slate-200 mt-6">
+      <div class="text-6xl mb-4">📷</div>
+      <p class="text-base text-slate-500 font-medium"><span class="i18n-bn">এখনো কোনো ছবি আপলোড করা হয়নি। শীঘ্রই আসছে!</span><span class="i18n-en">No photos uploaded yet. Coming soon!</span></p>
+    </div>
+    <div id="galleryLoading" class="text-center py-20 flex flex-col items-center justify-center text-slate-400">
+      <svg class="animate-spin h-10 w-10 text-brand mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+      <span class="i18n-bn">লোড হচ্ছে...</span><span class="i18n-en">Loading...</span>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS TAB -->
+  <section id="tab-testimonials" class="tab-content">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mb-3">Students Testimonials</h2>
+      <p class="text-sm sm:text-base text-slate-500"><span class="i18n-bn">আমাদের শিক্ষার্থীদের সাফল্যের গল্প</span><span class="i18n-en">Success stories from our students</span></p>
+    </div>
+    
+    <div class="bg-white rounded-[2rem] sm:rounded-[3rem] overflow-hidden shadow-2xl border border-slate-200 max-w-5xl mx-auto flex flex-col md:flex-row relative">
+      <div class="md:w-1/2 relative min-h-[300px]">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop" alt="Happy Student" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark/60 to-transparent md:bg-gradient-to-r"></div>
+      </div>
+      <div class="md:w-1/2 p-8 sm:p-12 md:p-16 flex flex-col justify-center text-center md:text-left relative">
+        <div class="absolute -top-6 -right-6 text-9xl text-brand/10 opacity-50 font-serif">”</div>
+        <div class="text-5xl mb-6">🌟</div>
+        <h3 class="text-2xl sm:text-3xl font-black text-slate-800 mb-4">Listen, what some of our students say!</h3>
+        <p class="text-sm sm:text-base text-slate-600 mb-8 max-w-md">Discover how English Spur has helped hundreds of learners overcome hesitation and speak English with confidence.</p>
+        <a href="https://english-spur.github.io/Official-Website/testimonials.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-brand text-white font-bold px-8 py-4 rounded-xl hover:brightness-110 transition shadow-lg shadow-brand/30 text-sm sm:text-base w-full sm:w-auto">
+          Read All Testimonials
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREER TAB -->
+  <section id="tab-career" class="tab-content">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mb-3">Career Opportunities</h2>
+      <p class="text-sm sm:text-base text-slate-500"><span class="i18n-bn">আমাদের সাথে আপনার ক্যারিয়ার গড়ুন</span><span class="i18n-en">Build your career with us</span></p>
+    </div>
+    <div class="bg-white rounded-[2rem] sm:rounded-[3rem] overflow-hidden shadow-2xl border border-slate-200 max-w-5xl mx-auto flex flex-col md:flex-row-reverse relative">
+      <div class="md:w-1/2 relative min-h-[300px]">
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=800&auto=format&fit=crop" alt="Team working" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent md:bg-gradient-to-l"></div>
+      </div>
+      <div class="md:w-1/2 p-8 sm:p-12 md:p-16 flex flex-col justify-center text-center md:text-left">
+        <div class="text-5xl mb-6">💼</div>
+        <h3 class="text-2xl sm:text-3xl font-black text-slate-800 mb-4">Join Our Team</h3>
+        <p class="text-sm sm:text-base text-slate-600 mb-8 max-w-md">We are always looking for passionate trainers and creative minds. Check out our current openings and apply today.</p>
+        <a href="https://english-spur.github.io/Official-Website/career.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-slate-800 text-white font-bold px-8 py-4 rounded-xl hover:bg-slate-900 transition shadow-lg shadow-slate-500/30 text-sm sm:text-base w-full sm:w-auto">
+          View Career Options
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DONATION TAB -->
+  <section id="tab-donation" class="tab-content">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mb-3">Support Our Mission</h2>
+      <p class="text-sm sm:text-base text-slate-500"><span class="i18n-bn">আমাদের শিক্ষা কার্যক্রম এগিয়ে নিতে সাহায্য করুন</span><span class="i18n-en">Help us move our educational initiatives forward</span></p>
+    </div>
+    
+    <div class="bg-white rounded-[2rem] sm:rounded-[3rem] p-8 sm:p-12 shadow-2xl border border-slate-200 max-w-3xl mx-auto text-center relative overflow-hidden">
+      <div class="absolute -top-20 -right-20 w-64 h-64 bg-brand/5 rounded-full blur-3xl -z-10"></div>
+      <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-accent/5 rounded-full blur-3xl -z-10"></div>
+      
+      <div class="text-6xl mb-6 animate-bounce">💖</div>
+      
+      <h3 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-800 mb-4">"শিক্ষাই আলো, শিক্ষাই শক্তি"</h3>
+      
+      <p class="text-sm sm:text-base text-slate-600 mb-8 max-w-xl mx-auto italic leading-relaxed font-medium">
+        আপনার একটি ছোট্ট সাহায্য, একজন সুবিধাবঞ্চিত শিক্ষার্থীর জীবনের মোড় ঘুরিয়ে দিতে পারে। ইংলিশ স্পারের এই শিক্ষা যাত্রায় পাশে দাঁড়িয়ে একটি সুন্দর ও আলোকিত ভবিষ্যৎ গড়ার অংশীদার হোন।
+      </p>
+
+      <div class="inline-block glass p-6 rounded-[2rem] border-2 border-dashed border-brand/30 mb-6 transition hover:bg-brand/5 shadow-lg">
+        <p class="text-xs sm:text-sm font-bold text-slate-500 mb-4 uppercase tracking-widest">Scan to Donate via UPI</p>
+        <img src="SOVAN KAPRI GOOGLE PAY.jpg" alt="Sovan Kapri Google Pay QR Code" class="w-56 h-56 sm:w-72 sm:h-72 object-contain rounded-2xl mx-auto shadow-md bg-white p-3">
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-500 mb-3">Or you can pay directly using UPI ID:</p>
+      <button onclick="navigator.clipboard.writeText('sovankapri-1@okhdfcbank'); alert('UPI ID Copied successfully!')" class="group inline-flex items-center gap-2 bg-white hover:bg-brand/5 border-2 border-slate-100 hover:border-brand/30 text-slate-700 font-mono font-bold px-5 py-3 rounded-xl transition-all shadow-sm text-xs sm:text-base">
+        sovankapri-1@okhdfcbank
+        <span class="text-xs bg-slate-100 px-2 py-1 rounded-md text-slate-500 group-hover:text-brand shadow-sm transition ml-2">Copy</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- SOCIAL TAB -->
+  <section id="tab-social" class="tab-content">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mb-3"><span class="i18n-bn">আমাদের সোশ্যাল হ্যান্ডেল</span><span class="i18n-en">Our Social Handles</span></h2>
+      <p class="text-sm sm:text-base text-brand font-bold tracking-wide"><span class="i18n-bn">Empowering Your Voice, Shaping Your Future…</span><span class="i18n-en">Empowering Your Voice, Shaping Your Future…</span></p>
+    </div>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto">
+      <a href="https://www.youtube.com/@SOVANKAPRI123" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-5 bg-white p-5 sm:p-7 rounded-[1.5rem] border border-slate-100 shadow-premium hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-red-50 flex items-center justify-center text-red-600 text-3xl shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </div>
+        <div class="flex-1">
+          <div class="font-black text-lg text-slate-800">YouTube</div>
+          <div class="text-sm text-slate-500 font-medium">Shovan Kapri Official</div>
+        </div>
+      </a>
+      
+      <a href="https://www.facebook.com/profile.php?id=100078171497466" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-5 bg-white p-5 sm:p-7 rounded-[1.5rem] border border-slate-100 shadow-premium hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 text-3xl shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </div>
+        <div class="flex-1">
+          <div class="font-black text-lg text-slate-800">Facebook</div>
+          <div class="text-sm text-slate-500 font-medium">English Spur Page</div>
+        </div>
+      </a>
+      
+      <a href="https://www.instagram.com/kaprishovan/" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-5 bg-white p-5 sm:p-7 rounded-[1.5rem] border border-slate-100 shadow-premium hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-500 flex items-center justify-center text-white text-3xl shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </div>
+        <div class="flex-1">
+          <div class="font-black text-lg text-slate-800">Instagram</div>
+          <div class="text-sm text-slate-500 font-medium">@kaprishovan</div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/919875340842" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-5 bg-white p-5 sm:p-7 rounded-[1.5rem] border border-slate-100 shadow-premium hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 text-3xl shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div class="flex-1">
+          <div class="font-black text-lg text-slate-800">WhatsApp</div>
+          <div class="text-sm text-slate-500 font-medium">+91 98753 40842</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO TAB -->
+  <section id="tab-portfolio" class="tab-content">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mb-3">Portfolio</h2>
+      <p class="text-sm sm:text-base text-slate-500"><span class="i18n-bn">প্রতিষ্ঠাতা ও প্রধান প্রশিক্ষকের পেশাগত প্রোফাইল</span><span class="i18n-en">Professional profile of the Founder & Lead Trainer</span></p>
+    </div>
+    
+    <div class="bg-white rounded-[2rem] sm:rounded-[3rem] p-8 sm:p-12 shadow-2xl border border-slate-200 max-w-4xl mx-auto relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-80 h-80 bg-brand/5 rounded-bl-full -z-10"></div>
+      <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-center md:items-start text-center md:text-left">
+        <div class="relative shrink-0">
+          <div class="absolute inset-0 bg-accent rounded-full blur-xl opacity-30 animate-pulse"></div>
+          <img src="sk.png" alt="Sovan Kapri" class="w-36 h-36 sm:w-48 sm:h-48 md:w-56 md:h-56 rounded-full object-cover border-4 border-white shadow-2xl bg-white relative z-10">
+        </div>
+        <div class="flex-1">
+          <h3 class="text-3xl sm:text-4xl md:text-5xl font-black text-slate-800 tracking-tight">SOVAN KAPRI</h3>
+          <p class="text-brand font-bold mt-2 text-base sm:text-lg">English Communication Trainer & Retail Specialist</p>
+          <p class="text-slate-500 text-sm mt-2 flex items-center justify-center md:justify-start gap-2 font-medium">
+            <span class="w-2 h-2 rounded-full bg-brand animate-ping"></span> Communication · Leadership · Innovation
+          </p>
+          
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8">
+            <div class="bg-brand/5 rounded-2xl p-4 text-center border border-brand/10 hover:bg-brand/10 transition">
+              <div class="font-black text-brand text-2xl">10+</div><div class="text-xs font-bold text-slate-500 mt-1">Institutes</div>
+            </div>
+            <div class="bg-brand/5 rounded-2xl p-4 text-center border border-brand/10 hover:bg-brand/10 transition">
+              <div class="font-black text-brand text-2xl">7+</div><div class="text-xs font-bold text-slate-500 mt-1">Brands</div>
+            </div>
+            <div class="bg-brand/5 rounded-2xl p-4 text-center border border-brand/10 hover:bg-brand/10 transition">
+              <div class="font-black text-brand text-2xl">4000+</div><div class="text-xs font-bold text-slate-500 mt-1">Classes</div>
+            </div>
+            <div class="bg-brand/5 rounded-2xl p-4 text-center border border-brand/10 hover:bg-brand/10 transition">
+              <div class="font-black text-brand text-2xl">500+</div><div class="text-xs font-bold text-slate-500 mt-1">Students</div>
+            </div>
+          </div>
+          
+          <div class="mt-8 flex flex-wrap justify-center md:justify-start gap-2 text-xs font-bold">
+            <span class="px-4 py-2 bg-amber-50 text-amber-700 rounded-full border border-amber-100 flex items-center gap-1.5 shadow-sm">🏆 Best Teacher Award 2023</span>
+            <span class="px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-100 flex items-center gap-1.5 shadow-sm">💎 Best Sales Person 2019</span>
+            <span class="px-4 py-2 bg-teal-50 text-teal-700 rounded-full border border-teal-100 flex items-center gap-1.5 shadow-sm">🌟 All-Rounder Award 2020</span>
+          </div>
+          
+          <a href="https://english-spur.github.io/sovan-portfolio/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 mt-8 bg-slate-900 text-white font-bold px-8 py-4 rounded-xl hover:bg-slate-800 transition shadow-xl hover:shadow-2xl hover:-translate-y-1 text-sm sm:text-base w-full md:w-auto">
+            <span class="i18n-bn">সম্পূর্ণ পোর্টফোলিও দেখুন</span><span class="i18n-en">View Full Portfolio</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT TAB -->
+  <section id="tab-contact" class="tab-content">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mb-3"><span class="i18n-bn">যোগাযোগ</span><span class="i18n-en">Contact</span></h2>
+      <p class="text-sm sm:text-base text-slate-500"><span class="i18n-bn">যেকোনো প্রশ্নে আমরা পাশে আছি</span><span class="i18n-en">We're here for any question</span></p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+      <div class="bg-white rounded-[2rem] p-8 sm:p-10 border border-slate-200 shadow-premium relative overflow-hidden group">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-brand/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
+        <h3 class="font-black text-xl sm:text-2xl mb-6 text-slate-800 relative z-10"><span class="i18n-bn">যোগাযোগের মাধ্যম</span><span class="i18n-en">Reach Out</span></h3>
+        <div class="space-y-4 relative z-10">
+          <a href="https://wa.me/919875340842" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-brand/5 transition border border-transparent hover:border-brand/10 group/item">
+            <div class="w-12 h-12 rounded-xl bg-brand/10 text-brand flex items-center justify-center text-xl shrink-0 group-hover/item:scale-110 transition-transform shadow-sm">💬</div>
+            <div><div class="font-bold text-slate-800">WhatsApp & Call</div><div class="text-slate-500 text-sm font-medium">+91 98753 40842</div></div>
+          </a>
+          <a href="mailto:englishspur2020@gmail.com" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-brand/5 transition border border-transparent hover:border-brand/10 group/item">
+            <div class="w-12 h-12 rounded-xl bg-brand/10 text-brand flex items-center justify-center text-xl shrink-0 group-hover/item:scale-110 transition-transform shadow-sm">✉</div>
+            <div><div class="font-bold text-slate-800">Email</div><div class="text-slate-500 text-sm font-medium">englishspur2020@gmail.com</div></div>
+          </a>
+          <div class="flex items-center gap-4 p-4 rounded-2xl">
+            <div class="w-12 h-12 rounded-xl bg-brand/10 text-brand flex items-center justify-center text-xl shrink-0 shadow-sm">📍</div>
+            <div><div class="font-bold text-slate-800"><span class="i18n-bn">ঠিকানা</span><span class="i18n-en">Address</span></div><div class="text-slate-500 text-sm font-medium">Kanaipur, Bantul, Bagnan, Howrah – 711312</div></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-[2rem] p-8 sm:p-10 border border-slate-200 shadow-premium">
+        <h3 class="font-black text-xl sm:text-2xl mb-6 text-slate-800"><span class="i18n-bn">দ্রুত মেসেজ পাঠান</span><span class="i18n-en">Quick Message</span></h3>
+        <form onsubmit="sendQuickMsg(event)" class="space-y-4">
+          <div>
+            <label class="text-xs font-bold text-slate-500 ml-1">Name / নাম</label>
+            <input required id="cName" placeholder="Your name" class="w-full mt-1.5 px-4 py-3 rounded-xl border border-slate-200 focus:border-brand focus:ring-4 focus:ring-brand/10 outline-none transition-all text-sm bg-slate-50 focus:bg-white text-slate-800">
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-500 ml-1">Message / বার্তা</label>
+            <textarea required id="cMsg" rows="4" placeholder="Your message" class="w-full mt-1.5 px-4 py-3 rounded-xl border border-slate-200 focus:border-brand focus:ring-4 focus:ring-brand/10 outline-none transition-all resize-none text-sm bg-slate-50 focus:bg-white text-slate-800"></textarea>
+          </div>
+          <button class="w-full bg-brand text-white font-bold py-4 rounded-xl hover:brightness-110 transition shadow-lg shadow-brand/30 flex items-center justify-center gap-2 text-sm sm:text-base mt-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span class="i18n-bn">WhatsApp-এ পাঠান</span><span class="i18n-en">Send via WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- GALLERY FULL SCREEN LIGHTBOX -->
+<div id="galleryModal" class="hidden fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8" onclick="if(event.target===this)closeGallery()">
+  <button onclick="closeGallery()" class="absolute top-4 sm:top-6 right-4 sm:right-6 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 text-white shadow-md flex items-center justify-center hover:bg-white/20 transition z-10">
+    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+  </button>
+  <img id="gmImg" class="max-w-full max-h-[80vh] object-contain rounded-xl shadow-2xl animate-fadeIn" alt="">
+  <div class="mt-4 sm:mt-6 text-center max-w-3xl animate-fadeIn">
+    <h3 id="gmTitle" class="text-base sm:text-lg md:text-xl font-bold text-white mb-3 sm:mb-4"></h3>
+    <a id="gmVideoBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center justify-center gap-2 bg-brand text-white font-bold px-5 py-2 sm:px-6 sm:py-2.5 rounded-xl hover:brightness-110 transition shadow-lg shadow-brand/30 text-sm sm:text-base">
+      <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Watch Video
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-slate-900 text-slate-300 mt-16 relative overflow-hidden transition-colors duration-500">
+  <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand via-accent to-brand"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 relative z-10">
+    <div class="grid md:grid-cols-3 gap-8 sm:gap-10 items-center border-b border-slate-800 pb-10 mb-8 text-center md:text-left">
+      <div class="flex flex-col items-center md:items-start justify-center">
+        <img src="logo.png" alt="English Spur Logo" class="h-12 sm:h-16 w-auto object-contain mb-4 brightness-0 invert opacity-90">
+        <div class="text-2xl sm:text-3xl font-black tracking-tight"><span class="text-white">ENGLISH</span> <span class="text-brand">SPUR</span></div>
+        <p class="text-sm text-slate-400 mt-2 font-medium">Online Training Academy · Since 2020</p>
+      </div>
+      <div class="flex justify-center gap-4">
+        <a href="https://www.youtube.com/@SOVANKAPRI123" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-red-500 hover:text-white transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-red-500/30"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=100078171497466" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-600/30"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a href="https://www.instagram.com/kaprishovan/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-pink-600 hover:text-white transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-pink-600/30"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+      </div>
+      <div class="text-center md:text-right">
+        <p class="text-xs text-slate-400 font-medium">© 2026 ENGLISH SPUR.<br>All Rights Reserved.</p>
+      </div>
+    </div>
+    <div class="text-center text-xs text-slate-500 font-medium">
+      Created with ❤️ by <a href="https://english-spur.github.io/sovan-portfolio/" target="_blank" rel="noopener noreferrer" class="text-brand hover:text-white transition font-bold">Shovan Kapri</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Firebase Compat SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+<!-- JAVASCRIPT -->
+<script>
+  // ---- THEME SWITCHER ----
+  const themeToggle = document.getElementById('themeToggle');
+  const themeMenu = document.getElementById('themeMenu');
+  
+  themeToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    themeMenu.classList.toggle('hidden');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!themeToggle.contains(e.target) && !themeMenu.contains(e.target)) {
+      themeMenu.classList.add('hidden');
+    }
+  });
+
+  window.setTheme = (theme) => {
+    document.body.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    themeMenu.classList.add('hidden');
+  };
+
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme) document.body.setAttribute('data-theme', savedTheme);
+
+  // ---- LANGUAGE TOGGLE ----
+  document.getElementById('langToggle').addEventListener('click', () => {
+    const cur = document.body.dataset.lang;
+    document.body.dataset.lang = cur === 'bn' ? 'en' : 'bn';
+    localStorage.setItem('lang', document.body.dataset.lang);
+  });
+  const savedLang = localStorage.getItem('lang');
+  if (savedLang) document.body.dataset.lang = savedLang;
+
+  // ---- TABS SWITCHING ----
+  window.activeTabName = 'home';
+  window.updateHomeButtons = () => {
+    const floatBtn = document.getElementById('floatHomeBtn');
+    const mobileHomeBtn = document.getElementById('mobileHeaderHomeBtn');
+    const isNotHome = window.activeTabName !== 'home';
+    if (mobileHomeBtn) {
+      mobileHomeBtn.classList.toggle('hidden', !isNotHome);
+      mobileHomeBtn.classList.toggle('inline-flex', isNotHome);
+    }
+    if (floatBtn) {
+      const showFloat = isNotHome || window.scrollY > 300;
+      floatBtn.classList.toggle('opacity-0', !showFloat);
+      floatBtn.classList.toggle('pointer-events-none', !showFloat);
+      floatBtn.classList.toggle('translate-y-10', !showFloat);
+      floatBtn.classList.toggle('opacity-100', showFloat);
+      floatBtn.classList.toggle('pointer-events-auto', showFloat);
+      floatBtn.classList.toggle('translate-y-0', showFloat);
+    }
+  };
+
+  // Inject a clear "Back to Home" bar at the top of every non-home tab section
+  document.querySelectorAll('.tab-content').forEach(sec => {
+    if (sec.id === 'tab-home' || sec.querySelector('.es-back-home-bar')) return;
+    const bar = document.createElement('div');
+    bar.className = 'es-back-home-bar mb-5 flex items-center justify-between gap-3 bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-2xl px-4 py-2.5 shadow-sm';
+    bar.innerHTML = `
+      <button type="button" onclick="switchTab('home')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-brand text-white text-xs sm:text-sm font-bold shadow-sm hover:brightness-110 transition">
+        <span>←</span>
+        <span class="bn-active">মূল পেজে ফিরুন (Home)</span>
+        <span class="en-active">Back to Home</span>
+      </button>
+      <span class="text-xs font-semibold text-slate-500 hidden sm:inline bn-active">ENGLISH SPUR INSTITUTE</span>
+      <span class="text-xs font-semibold text-slate-500 hidden sm:inline en-active">ENGLISH SPUR INSTITUTE</span>
+    `;
+    sec.insertBefore(bar, sec.firstChild);
+  });
+
+  window.switchTab = (name) => {
+    window.activeTabName = name || 'home';
+    document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+    document.getElementById('tab-' + name)?.classList.add('active');
+    document.querySelectorAll('.nav-tab').forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === name);
+    });
+    document.getElementById('mobileMenu').classList.add('hidden');
+    window.updateHomeButtons();
+    window.scrollTo({top:0, behavior:'smooth'});
+  };
+  
+  document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  
+  document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('hidden');
+  });
+
+  // ---- OTHER SITES GRID (PRO LEVEL) ----
+  const sites = [
+    { name: 'Admission Site', url: 'https://english-spur.github.io/admission-site/', icon: '🎓' },
+    { name: 'Digital Store', url: 'https://english-spur.github.io/Official-Website/Digital%20Store.html', icon: '🛒' },
+    { name: 'Quizzes and More..', url: 'https://english-spur.github.io/Official-Website/free%20resource.html', icon: '📝' },
+    { name: 'Get Certificate', url: 'certificate.html', icon: '📜' },
+    { name: 'Donation', url: 'javascript:void(0)', onclick: "switchTab('donation')", icon: '❤️' },
+    { name: 'Word Puzzle', url: 'https://english-spur.github.io/Word-Puzzle/', icon: '🧩' },
+    { name: 'ES Radio', url: 'https://english-spur.github.io/ES-Radio/', icon: '📻' },
+    { name: 'Word Safari', url: 'https://english-spur.github.io/Word-Safari/', icon: '🦁' },
+    { name: 'L & W', url: 'https://english-spur.github.io/L-and-W/', icon: '📖' },
+  ];
+
+  document.getElementById('homeSites').innerHTML = sites.map(s => {
+    const isDonation = s.name === 'Donation';
+    return `
+    <a ${isDonation ? `onclick="${s.onclick}" style="cursor:pointer;"` : `href="${s.url}" target="_blank" rel="noopener noreferrer"`} class="group flex flex-col items-center justify-center p-4 md:p-6 glass rounded-[1.5rem] border border-white/60 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand/30 transition-all duration-300 text-center relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand to-accent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+      <div class="w-12 h-12 md:w-16 md:h-16 bg-white rounded-2xl flex items-center justify-center text-2xl md:text-4xl mb-3 md:mb-4 shadow-sm group-hover:bg-brand/5 group-hover:scale-110 transition-all duration-300 border border-slate-100">
+        ${s.icon}
+      </div>
+      <span class="text-xs sm:text-sm font-bold text-slate-700 leading-tight group-hover:text-brand transition-colors">${s.name}</span>
+    </a>
+  `}).join('');
+
+  // ---- CONTACT WHATSAPP MESSAGE ----
+  window.sendQuickMsg = (e) => {
+    e.preventDefault();
+    const name = document.getElementById('cName').value;
+    const msg = document.getElementById('cMsg').value;
+    const text = `Hi, I am ${name}. ${msg}`;
+    window.open(`https://wa.me/919875340842?text=${encodeURIComponent(text)}`, '_blank');
+  };
+
+  // ---- FLOATING HOME BUTTON LOGIC ----
+  window.addEventListener('scroll', () => {
+    if (window.updateHomeButtons) window.updateHomeButtons();
+  });
+  window.updateHomeButtons();
+
+  // ---- GALLERY MODAL ----
+  window.openGallery = (index) => {
+    const item = window.galleryData ? window.galleryData[index] : null;
+    if (!item) return;
+    document.getElementById('gmImg').src = item.imageUrl;
+    document.getElementById('gmTitle').textContent = item.title;
+    
+    const vidBtn = document.getElementById('gmVideoBtn');
+    if (item.videoUrl && item.videoUrl.trim() !== '') {
+      vidBtn.href = item.videoUrl;
+      vidBtn.classList.remove('hidden');
+    } else {
+      vidBtn.classList.add('hidden');
+    }
+
+    document.getElementById('galleryModal').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  };
+  window.closeGallery = () => {
+    document.getElementById('galleryModal').classList.add('hidden');
+    document.body.style.overflow = '';
+  };
+
+  // ---- DEMO FORM LOGIC ----
+  let officialFormId = "";
+  window.addEventListener('DOMContentLoaded', () => {
+      const now = new Date();
+      officialFormId = `ES-DEMO-${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}${String(now.getSeconds()).padStart(2, '0')}`;
+      document.getElementById('dynamicFormId').innerText = officialFormId;
+      
+      const day = String(now.getDate()).padStart(2, '0');
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const year = now.getFullYear();
+      document.getElementById('dynamicRegDate').innerText = `${day}-${month}-${year}`;
+  });
+
+  window.toggleConditionalOccupation = (value) => {
+      const otherWrapper = document.getElementById('other-occupation-wrapper');
+      const otherInput = document.getElementById('other-occupation-spec');
+      
+      if (value === "OTHER") {
+          otherWrapper.style.display = "block";
+          otherInput.setAttribute("required", "required");
+      } else {
+          otherWrapper.style.display = "none";
+          otherInput.removeAttribute("required");
+          otherInput.value = "";
+      }
+  }
+
+  window.processForm = function(action) {
+      const form = document.getElementById('demoClassForm');
+      if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+      }
+
+      const btnShare = document.getElementById('btnShareWhatsApp');
+      const btnDownload = document.getElementById('btnDownloadOnly');
+      const originalShareText = btnShare.innerHTML;
+      const originalDownloadText = btnDownload.innerHTML;
+
+      btnShare.disabled = true;
+      btnDownload.disabled = true;
+      if (action === 'share') {
+          btnShare.innerHTML = '<svg class="animate-spin w-5 h-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Generating...';
+      } else {
+          btnDownload.innerHTML = '<svg class="animate-spin w-5 h-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Generating...';
+      }
+
+      const fullName = document.getElementById('full-name').value.toUpperCase();
+      const email = document.getElementById('email').value.toLowerCase();
+      const phone = document.getElementById('phone').value;
+      const occupationSelect = document.getElementById('occupation').value;
+      const village = document.getElementById('addr-village').value.toUpperCase();
+      const po = document.getElementById('addr-po').value.toUpperCase();
+      const ps = document.getElementById('addr-ps').value.toUpperCase();
+      const dist = document.getElementById('addr-dist').value.toUpperCase();
+      const pin = document.getElementById('addr-pin').value;
+
+      if (occupationSelect === "OTHER") {
+          const otherSpec = document.getElementById('other-occupation-spec').value.trim();
+          if(otherSpec.length < 3) {
+              alert("Please specify your current occupation profile.");
+              btnShare.disabled = false;
+              btnDownload.disabled = false;
+              btnShare.innerHTML = originalShareText;
+              btnDownload.innerHTML = originalDownloadText;
+              return;
+          }
+          document.getElementById('view-other-occupation-spec').innerText = otherSpec.toUpperCase();
+          document.getElementById('other-occupation-wrapper').classList.add('active-snapshot-field');
+      } else {
+          document.getElementById('other-occupation-wrapper').classList.remove('active-snapshot-field');
+      }
+
+      document.getElementById('view-full-name').innerText = fullName;
+      document.getElementById('view-email').innerText = email;
+      document.getElementById('view-phone').innerText = phone;
+      document.getElementById('view-occupation').innerText = occupationSelect;
+      
+      const checkedReason = document.querySelector('input[name="reason"]:checked');
+      document.getElementById('view-reason').innerText = checkedReason ? checkedReason.value : '';
+
+      document.getElementById('view-addr-village').innerText = village;
+      document.getElementById('view-addr-po').innerText = po;
+      document.getElementById('view-addr-ps').innerText = ps;
+      document.getElementById('view-addr-dist').innerText = dist;
+      document.getElementById('view-addr-pin').innerText = pin;
+
+      const element = document.getElementById('demo-registration-area');
+      const buttonsWrapper = document.getElementById('action-buttons-wrapper');
+      
+      element.classList.add('snapshot-mode');
+      buttonsWrapper.style.display = 'none';
+
+      html2canvas(element, {
+          scale: 2, 
+          useCORS: true,
+          scrollY: 0,
+          scrollX: 0,
+          windowWidth: 750,
+          logging: false
+      }).then(canvas => {
+          element.classList.remove('snapshot-mode');
+          buttonsWrapper.style.display = 'flex';
+
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF('p', 'mm', 'a4');
+          
+          const imgData = canvas.toDataURL('image/jpeg', 0.85); 
+          const pdfWidth = doc.internal.pageSize.getWidth();
+          const pageHeight = doc.internal.pageSize.getHeight();
+          
+          let pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+          let finalWidth = pdfWidth;
+          let finalHeight = pdfHeight;
+
+          if (pdfHeight > pageHeight) {
+              finalHeight = pageHeight;
+              finalWidth = (canvas.width * finalHeight) / canvas.height;
+          }
+
+          const xOffset = (pdfWidth - finalWidth) / 2;
+          const yOffset = 0; 
+
+          doc.addImage(imgData, 'JPEG', xOffset, yOffset, finalWidth, finalHeight);
+          
+          const fileName = `ES-Demo-${fullName.replace(/\s+/g, '_')}.pdf`;
+
+          if (action === 'share') {
+              const pdfBlob = doc.output('blob');
+              const pdfFile = new File([pdfBlob], fileName, { type: "application/pdf" });
+
+              const whatsappMessage = `🚨 *FREE DEMO CLASS REGISTRATION* 🚨\n\nনমস্কার *শোভন কাপড়ী*, আমি ফ্রি ডেমো ক্লাসের জন্য সফলভাবে রেজিস্ট্রেশন করেছি।\n\n*Ticket No:* ${officialFormId}\n*Name:* ${fullName}\n\nআমি আমার ডেমো ক্লাস রেজিস্ট্রেশনের PDF ফাইলটি সংযুক্ত করে পাঠাচ্ছি। অনুগ্রহ করে আমার ডেমো ক্লাস সেশনটি বুক করুন।`;
+
+              if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+                  navigator.share({
+                      files: [pdfFile],
+                      title: 'Free Demo Registration',
+                      text: whatsappMessage
+                  }).then(() => {
+                  }).catch((error) => {
+                      console.log('Share failed', error);
+                      downloadPDF(doc, fileName);
+                  });
+              } else {
+                  downloadPDF(doc, fileName);
+                  setTimeout(() => {
+                      const encodedMsg = encodeURIComponent(whatsappMessage);
+                      window.open(`https://wa.me/919875340842?text=${encodedMsg}`, '_blank');
+                  }, 1000);
+              }
+          } else {
+              downloadPDF(doc, fileName);
+          }
+
+      }).catch(err => {
+          console.error(err);
+          alert("PDF তৈরিতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
+      }).finally(() => {
+          element.classList.remove('snapshot-mode');
+          buttonsWrapper.style.display = 'flex';
+          btnShare.disabled = false;
+          btnDownload.disabled = false;
+          btnShare.innerHTML = originalShareText;
+          btnDownload.innerHTML = originalDownloadText;
+      });
+  }
+
+  function downloadPDF(doc, fileName) {
+      const pdfBlob = doc.output('blob');
+      const blobUrl = URL.createObjectURL(pdfBlob);
+      const downloadLink = document.createElement('a');
+      downloadLink.href = blobUrl;
+      downloadLink.download = fileName;
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      document.body.removeChild(downloadLink);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+      alert("PDF Downloaded Successfully!");
+  }
+</script>
+
+<!-- Firebase Compat SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDcJopEnoZ_2vLsIWmSRc4OqoCurnItc38",
+    authDomain: "english-spur-hub.firebaseapp.com",
+    projectId: "english-spur-hub",
+    storageBucket: "english-spur-hub.firebasestorage.app",
+    messagingSenderId: "941423630401",
+    appId: "1:941423630401:web:c6b0b179f9a0ee1c49cec0"
+  };
+
+  let db = null;
+  try {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+  } catch (e) { console.warn('Firebase config missing:', e); }
+
+  async function loadGallery() {
+    const loading = document.getElementById('galleryLoading');
+    const empty = document.getElementById('galleryEmpty');
+    const grid = document.getElementById('galleryGrid');
+    
+    if (!db) { 
+      loading.innerHTML = '<span class="text-slate-500 text-sm bg-slate-100 px-4 py-2 rounded-lg">ফায়ারবেস কানেক্ট করতে লোকাল সার্ভার (Live Server) ব্যবহার করুন</span>'; 
+      return; 
+    }
+    
+    try {
+      const snapshot = await db.collection('gallery').orderBy('createdAt', 'desc').get();
+      window.galleryData = snapshot.docs.map(doc => doc.data());
+      loading.style.display = 'none';
+      
+      if (window.galleryData.length === 0) { empty.classList.remove('hidden'); return; }
+      
+      grid.innerHTML = window.galleryData.map((it, i) => `
+        <button onclick="openGallery(${i})" class="group text-left bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-[0_20px_50px_-10px_var(--color-shadow-hover)] hover:-translate-y-2 transition-all duration-300">
+          <div class="aspect-square overflow-hidden bg-slate-100 relative">
+            <img src="${it.imageUrl}" loading="lazy" alt="" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+              <span class="text-white text-xs font-bold bg-brand/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-lg">View Image</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="text-sm font-bold text-slate-700 line-clamp-2">${escapeHtml(it.title)}</p>
+            ${it.videoUrl ? `<span class="inline-flex items-center gap-1 text-xs text-brand mt-2 font-bold"><svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Video</span>` : ''}
+          </div>
+        </button>
+      `).join('');
+      
+    } catch (e) {
+      console.error(e);
+      loading.innerHTML = '<span class="text-red-500 bg-red-50 px-4 py-2 rounded-lg text-sm">Could not load gallery. Check Firebase rules.</span>';
+    }
+  }
+
+  async function loadCoursesFrontend() {
+    const loading = document.getElementById('coursesLoading');
+    const grid = document.getElementById('coursesGrid');
+    
+    if (!db) { loading.innerHTML = 'ফায়ারবেস কানেক্ট হচ্ছে না'; return; }
+    
+    try {
+      const snapshot = await db.collection('courses').orderBy('createdAt', 'desc').get();
+      const coursesData = snapshot.docs.map(doc => doc.data());
+      loading.style.display = 'none';
+      
+      if (coursesData.length === 0) { 
+        grid.innerHTML = '<p class="text-center text-slate-500 col-span-1 sm:col-span-2 lg:col-span-3 py-10 text-sm sm:text-base">এখনো কোনো কোর্স যোগ করা হয়নি।</p>'; 
+        return; 
+      }
+
+      const themeMap = {
+        emerald: { bg: 'bg-emerald-50', border: 'border-emerald-100', tag: 'bg-emerald-200 text-emerald-800', text: 'text-emerald-700', hover: 'group-hover:bg-emerald-600' },
+        teal: { bg: 'bg-teal-50', border: 'border-teal-100', tag: 'bg-teal-200 text-teal-800', text: 'text-teal-700', hover: 'group-hover:bg-teal-600' },
+        green: { bg: 'bg-green-50', border: 'border-green-100', tag: 'bg-green-200 text-green-800', text: 'text-green-700', hover: 'group-hover:bg-green-600' },
+        lime: { bg: 'bg-lime-50', border: 'border-lime-100', tag: 'bg-lime-200 text-lime-800', text: 'text-lime-700', hover: 'group-hover:bg-lime-500' },
+        cyan: { bg: 'bg-cyan-50', border: 'border-cyan-100', tag: 'bg-cyan-200 text-cyan-800', text: 'text-cyan-700', hover: 'group-hover:bg-cyan-600' },
+        sky: { bg: 'bg-sky-50', border: 'border-sky-100', tag: 'bg-sky-200 text-sky-800', text: 'text-sky-700', hover: 'group-hover:bg-sky-600' },
+        purple: { bg: 'bg-purple-50', border: 'border-purple-100', tag: 'bg-purple-200 text-purple-800', text: 'text-purple-700', hover: 'group-hover:bg-purple-600' },
+        rose: { bg: 'bg-rose-50', border: 'border-rose-100', tag: 'bg-rose-200 text-rose-800', text: 'text-rose-700', hover: 'group-hover:bg-rose-600' }
+      };
+
+      grid.innerHTML = coursesData.map(course => {
+        const t = themeMap[course.theme] || themeMap.emerald;
+        return `
+          <div class="${t.bg} border ${t.border} rounded-[1.5rem] p-6 sm:p-8 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-white/40 rounded-bl-full -z-0"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between mb-4">
+                <span class="inline-block ${t.tag} text-xs font-black px-3 py-1 rounded-full tracking-wider shadow-sm">${course.audience}</span>
+                ${course.isNew ? `<span class="inline-block bg-orange-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-md animate-pulse">NEW</span>` : ''}
+              </div>
+              <h3 class="text-xl md:text-2xl font-black text-slate-800 leading-snug group-hover:opacity-80 transition-colors">${course.title}</h3>
+            </div>
+            <a href="${course.link}" target="_blank" rel="noopener noreferrer" class="relative z-10 mt-8 w-full flex items-center justify-center gap-2 bg-white ${t.text} font-bold px-4 py-3.5 rounded-xl ${t.hover} group-hover:text-white transition-all shadow-sm border border-white/50">
+              <span class="i18n-bn">বিস্তারিত দেখুন</span><span class="i18n-en">View Details</span> 
+              <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+          </div>
+        `;
+      }).join('');
+    } catch (e) {
+      console.error(e);
+      loading.innerHTML = '<span class="text-red-500 text-sm sm:text-base">কোর্স লোড করা যায়নি। ফায়ারবেস রুলস চেক করুন।</span>';
+    }
+  }
+
+  function escapeHtml(s) { 
+    return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); 
+  }
+
+  loadGallery();
+  loadCoursesFrontend();
+</script>
+<script>
+  // ---- SPLASH SCREEN & BILINGUAL AUDIO GUIDE ----
+  (function () {
+    const ES_AUDIO_BN_SRC = 'english-spur-guide-bn.mp3';
+    const ES_AUDIO_EN_SRC = 'english-spur-guide-en.mp3';
+    let esAudio = null;
+    let esAudioLang = (document.body.dataset.lang === 'en') ? 'en' : 'bn';
+
+    function ensureAudio() {
+      if (!esAudio) {
+        esAudio = document.createElement('audio');
+        esAudio.id = 'es-guide-audio';
+        esAudio.preload = 'auto';
+        esAudio.src = esAudioLang === 'en' ? ES_AUDIO_EN_SRC : ES_AUDIO_BN_SRC;
+        esAudio.style.display = 'none';
+        document.body.appendChild(esAudio);
+        esAudio.addEventListener('play', syncAudioUi);
+        esAudio.addEventListener('pause', syncAudioUi);
+        esAudio.addEventListener('ended', syncAudioUi);
+      }
+      return esAudio;
+    }
+
+    function syncAudioUi() {
+      const icon = document.getElementById('es-audio-icon');
+      const lbl = document.getElementById('es-audio-label');
+      const bnBtn = document.getElementById('es-audio-bn-btn');
+      const enBtn = document.getElementById('es-audio-en-btn');
+      const playing = esAudio && !esAudio.paused && !esAudio.ended;
+      if (icon) icon.textContent = playing ? '⏸' : '🔊';
+      if (lbl) lbl.textContent = playing ? (esAudioLang === 'en' ? 'Pause' : 'থামান') : (esAudioLang === 'en' ? 'Guide' : 'গাইড');
+      if (bnBtn) {
+        bnBtn.className = esAudioLang === 'bn'
+          ? 'px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-900 transition'
+          : 'px-1.5 py-0.5 text-[11px] font-bold rounded-full text-slate-600 hover:bg-slate-200 transition';
+      }
+      if (enBtn) {
+        enBtn.className = esAudioLang === 'en'
+          ? 'px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-900 transition'
+          : 'px-1.5 py-0.5 text-[11px] font-bold rounded-full text-slate-600 hover:bg-slate-200 transition';
+      }
+    }
+
+    function playAudioForLang(lang) {
+      const target = (lang === 'en') ? 'en' : 'bn';
+      const el = ensureAudio();
+      if (esAudioLang !== target) {
+        esAudioLang = target;
+        el.pause();
+        el.src = target === 'en' ? ES_AUDIO_EN_SRC : ES_AUDIO_BN_SRC;
+        try { el.currentTime = 0; } catch (_) {}
+      }
+      el.play().then(syncAudioUi).catch(() => {});
+      syncAudioUi();
+    }
+
+    document.getElementById('es-audio-toggle')?.addEventListener('click', () => {
+      const el = ensureAudio();
+      if (el.paused) {
+        el.play().then(syncAudioUi).catch(() => {});
+      } else {
+        el.pause();
+        syncAudioUi();
+      }
+    });
+    document.getElementById('es-audio-bn-btn')?.addEventListener('click', () => playAudioForLang('bn'));
+    document.getElementById('es-audio-en-btn')?.addEventListener('click', () => playAudioForLang('en'));
+
+    document.getElementById('langToggle')?.addEventListener('click', () => {
+      setTimeout(() => {
+        const next = document.body.dataset.lang === 'en' ? 'en' : 'bn';
+        if (esAudio && !esAudio.paused) {
+          playAudioForLang(next);
+        } else {
+          esAudioLang = next;
+          if (esAudio) esAudio.src = next === 'en' ? ES_AUDIO_EN_SRC : ES_AUDIO_BN_SRC;
+          syncAudioUi();
+        }
+      }, 20);
+    });
+
+    window.addEventListener('load', () => {
+      const sp = document.getElementById('es-splash');
+      if (!sp) return;
+      setTimeout(() => {
+        const bar = document.getElementById('es-splash-bar-wrap');
+        if (bar) bar.style.display = 'none';
+        const box = document.getElementById('es-enter-box');
+        const btn = document.getElementById('es-enter-btn');
+        if (box) box.style.display = 'flex';
+        if (btn) {
+          btn.onclick = () => {
+            const siteLang = document.body.dataset.lang === 'en' ? 'en' : 'bn';
+            playAudioForLang(siteLang);
+            sp.classList.add('hide');
+            setTimeout(() => { sp.remove(); }, 600);
+          };
+        }
+      }, 1300);
+    });
+    syncAudioUi();
+  })();
+</script>
+</body>
+</html>
