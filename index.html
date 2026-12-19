@@ -164,6 +164,13 @@
     display: inline-flex; align-items: center; gap: 9px; font-weight: 800;
     letter-spacing: .06em; white-space: nowrap;
   }
+  .cb-top-row { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .cb-burg {
+    display: none; width: 34px; height: 34px; border-radius: 8px; flex: none;
+    border: 1.5px solid var(--gold-bright); background: rgba(6, 95, 70, 0.85); color: #fff;
+    place-items: center; cursor: pointer; transition: .2s;
+  }
+  .cb-burg:hover { background: #86efac; border-color: #22c55e; color: #052e16; }
   .cb-dot {
     position: relative; width: 9px; height: 9px; border-radius: 50%; flex: none;
     background: radial-gradient(circle at 35% 35%, #d1fae5 0%, #34d399 48%, #059669 100%);
@@ -258,7 +265,9 @@
   @media (max-width: 720px) {
     .vp-grp { display: none; }
     .ctrl-in { justify-content: center; gap: 6px; }
-    .cb-brand { display: inline-flex; width: 100%; justify-content: center; font-size: .78rem; padding: 2px 0; }
+    .cb-top-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .cb-brand { display: inline-flex; justify-content: flex-start; font-size: .72rem; padding: 2px 0; min-width: 0; }
+    .cb-burg { display: grid; }
     .cb-right { width: 100%; justify-content: center; gap: 6px; }
     .cb-pill { padding: 6px 10px; font-size: 11px; }
     body[data-vp="tablet"] .stage-wrap, body[data-vp="mobile"] .stage-wrap { padding: 0; }
@@ -967,8 +976,8 @@
 
   /* ================= RESPONSIVE & SIMULATED PREVIEW ================= */
   @media (max-width: 1060px) {
-    .nav-links, .hd-cta .btn { display: none; }
-    .burg { display: grid; }
+    .nav-links { display: none; }
+    .burg { display: none; }
     .hero-g, .nb-g, .founder-g, .demo-g, .don-card, .ct-g { grid-template-columns: 1fr; }
     .f-photo { max-width: 260px; }
     .courses-grid, .eco-grid, .cta-duo, .tc-duo { grid-template-columns: 1fr 1fr; }
@@ -985,9 +994,16 @@
     .waf span { display: none; }
     .waf { padding: 12px; right: 14px; bottom: 14px; }
   }
-  body[data-vp="tablet"] .nav-links, body[data-vp="tablet"] .hd-cta .btn,
-  body[data-vp="mobile"] .nav-links, body[data-vp="mobile"] .hd-cta .btn { display: none; }
-  body[data-vp="tablet"] .burg, body[data-vp="mobile"] .burg { display: grid; }
+  body[data-vp="tablet"] .nav-links, body[data-vp="mobile"] .nav-links { display: none; }
+  body[data-vp="tablet"] .burg, body[data-vp="mobile"] .burg { display: none; }
+  body[data-vp="tablet"] .cb-burg, body[data-vp="mobile"] .cb-burg { display: grid; }
+  body[data-vp="mobile"] .cb-top-row { width: 100%; display: flex; justify-content: space-between; }
+  body[data-vp="mobile"] .cb-brand { font-size: .72rem; }
+  body[data-vp="mobile"] .hd-in { min-height: 56px; gap: 8px; }
+  body[data-vp="mobile"] .brand-logo { width: 34px; height: 34px; }
+  body[data-vp="mobile"] .brand b { font-size: .78rem; }
+  body[data-vp="mobile"] .brand small { font-size: .64rem; }
+  body[data-vp="mobile"] .hd-cta .btn { padding: 7px 11px; font-size: .76rem; }
   body[data-vp="tablet"] .hero-g, body[data-vp="tablet"] .nb-g, body[data-vp="tablet"] .founder-g, body[data-vp="tablet"] .demo-g, body[data-vp="tablet"] .don-card, body[data-vp="tablet"] .ct-g,
   body[data-vp="mobile"] .hero-g, body[data-vp="mobile"] .nb-g, body[data-vp="mobile"] .founder-g, body[data-vp="mobile"] .demo-g, body[data-vp="mobile"] .don-card, body[data-vp="mobile"] .ct-g { grid-template-columns: 1fr; }
   body[data-vp="tablet"] .courses-grid, body[data-vp="tablet"] .eco-grid, body[data-vp="tablet"] .stats-float, body[data-vp="tablet"] .gal-grid, body[data-vp="tablet"] .soc-grid, body[data-vp="tablet"] .ft-g { grid-template-columns: 1fr 1fr; }
@@ -1010,6 +1026,11 @@
     .hv-btn { width: 28px; height: 28px; font-size: 11px; }
     .hv-ctrls { gap: 5px; }
     .why-box { padding: 26px 18px; }
+    .hd-in { min-height: 56px; gap: 8px; }
+    .brand-logo { width: 34px; height: 34px; }
+    .brand b { font-size: .78rem; }
+    .brand small { font-size: .64rem; }
+    .hd-cta .btn { padding: 7px 11px; font-size: .76rem; }
   }
   body[data-vp="mobile"] .w { padding: 0 16px; }
   body[data-vp="mobile"] .hero { padding: 34px 0 64px; }
@@ -1053,7 +1074,12 @@
   <!-- TOP DEVICE VIEW + AUDIO + THEME + LANGUAGE BAR -->
   <div class="ctrl-bar">
     <div class="ctrl-in">
-      <div class="cb-brand"><span class="cb-dot"></span><img class="cb-logo" src="logo.png" alt="English Spur Institute Logo" onerror="this.style.display='none';" /><span>ENGLISH SPUR INSTITUTE</span></div>
+      <div class="cb-top-row">
+        <div class="cb-brand"><span class="cb-dot"></span><img class="cb-logo" src="logo.png" alt="English Spur Institute Logo" onerror="this.style.display='none';" /><span>ENGLISH SPUR INSTITUTE</span></div>
+        <button type="button" class="cb-burg" id="openDrawerTop" aria-label="Open Full Menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
 
       <div class="vp-grp" role="group" aria-label="Device View">
         <button type="button" class="vp-btn" data-set-vp="mobile">
@@ -1184,15 +1210,20 @@
           </div>
         </div>
         <a href="#home"><span class="bn">হোম</span><span class="en">Home</span></a>
+        <a href="#why-us"><span class="bn">কেন ইংলিশ স্পার ইনস্টিটিউট?</span><span class="en">Why Choose Us</span></a>
+        <a href="#notices"><span class="bn">নোটিস ও কমিউনিটি</span><span class="en">Notices &amp; Community</span></a>
         <a href="#courses"><span class="bn">কোর্সসমূহ</span><span class="en">Courses</span></a>
-        <a href="#demo"><span class="bn">ফ্রি ডেমো ক্লাস</span><span class="en">Free Demo</span></a>
-        <a href="#ecosystem"><span class="bn">অ্যাপস ও রিসোর্স</span><span class="en">Apps &amp; Resources</span></a>
+        <a href="#demo"><span class="bn">ফ্রি ডেমো ক্লাস</span><span class="en">Free Demo Class</span></a>
+        <a href="#ecosystem"><span class="bn">ওয়েব অ্যাপস ও রিসোর্স</span><span class="en">Apps &amp; Resources</span></a>
+        <a href="#portfolio"><span class="bn">প্রতিষ্ঠাতা ও পোর্টফোলিও</span><span class="en">Founder Portfolio</span></a>
         <a href="#gallery"><span class="bn">গ্যালারি</span><span class="en">Gallery</span></a>
-        <a href="#portfolio"><span class="bn">পোর্টফোলিও</span><span class="en">Portfolio</span></a>
-        <a href="#donation"><span class="bn">ডোনেশন</span><span class="en">Donation</span></a>
+        <a href="#donation"><span class="bn">ডোনেশন ও সহায়তা</span><span class="en">Donation</span></a>
         <a href="#contact"><span class="bn">যোগাযোগ</span><span class="en">Contact</span></a>
-        <a href="certificate.html" target="_blank" rel="noopener noreferrer"><span class="bn">সার্টিফিকেট</span><span class="en">Certificate</span></a>
-        <a href="https://english-spur.github.io/student-review/" target="_blank" rel="noopener noreferrer"><span class="bn">স্টুডেন্ট রিভিউ</span><span class="en">Reviews</span></a>
+        <a href="https://english-spur.github.io/student-review/" target="_blank" rel="noopener noreferrer"><span class="bn">★ স্টুডেন্ট রিভিউ</span><span class="en">★ Student Reviews</span></a>
+        <a href="certificate.html" target="_blank" rel="noopener noreferrer"><span class="bn">সার্টিফিকেট পোর্টাল</span><span class="en">Certificates</span></a>
+        <a href="https://english-spur.github.io/Official-Website/Digital%20Store.html" target="_blank" rel="noopener noreferrer"><span class="bn">ডিজিটাল স্টোর</span><span class="en">Digital Store</span></a>
+        <a href="https://english-spur.github.io/Official-Website/career.html" target="_blank" rel="noopener noreferrer"><span class="bn">ক্যারিয়ার</span><span class="en">Career</span></a>
+        <a href="https://english-spur.github.io/Official-Website/whgroup.html" target="_blank" rel="noopener noreferrer"><span class="bn">হোয়াটসঅ্যাপ কমিউনিটি</span><span class="en">WhatsApp Community</span></a>
         <a href="https://english-spur.github.io/admission-site/" target="_blank" rel="noopener noreferrer" class="btn gold">
           <span class="bn">ভর্তি হোন</span><span class="en">Join Now</span>
         </a>
@@ -1221,6 +1252,9 @@
                 </a>
                 <a href="https://wa.me/919875340842" target="_blank" rel="noopener noreferrer" class="btn wa">
                   WhatsApp
+                </a>
+                <a href="https://english-spur.github.io/student-review/" target="_blank" rel="noopener noreferrer" class="btn gold">
+                  <span class="bn">★ স্টুডেন্ট রিভিউ</span><span class="en">★ Reviews</span>
                 </a>
               </div>
 
@@ -2169,6 +2203,20 @@
     // ---- DRAWER, NAV & BACK TO TOP ----
     const drawer = document.getElementById('mobileDrawer');
     document.getElementById('openDrawer').addEventListener('click', () => drawer.classList.add('open'));
+    const topBurg = document.getElementById('openDrawerTop');
+    if (topBurg) topBurg.addEventListener('click', () => drawer.classList.add('open'));
+
+    // Exact gap-free sticky freeze down through ENGLISH SPUR INSTITUTE + ভর্তি হোন header!
+    function syncStickyTop() {
+      const cb = document.querySelector('.ctrl-bar');
+      const hd = document.querySelector('.site-hd');
+      if (!cb || !hd) return;
+      hd.style.top = Math.round(cb.getBoundingClientRect().height) + 'px';
+    }
+    window.addEventListener('resize', syncStickyTop, { passive: true });
+    window.addEventListener('load', syncStickyTop);
+    setTimeout(syncStickyTop, 200);
+    syncStickyTop();
     document.getElementById('closeDrawer').addEventListener('click', () => drawer.classList.remove('open'));
     drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
 
