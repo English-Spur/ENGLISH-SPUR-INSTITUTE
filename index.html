@@ -2272,11 +2272,33 @@
       const navType = navEntry ? navEntry.type : '';
       const alreadyEntered = ssGet('es_splash_done') === '1';
 
-      // Explicit refresh always shows splash; returning via back_forward skips straight to main home screen
+      // Explicit refresh always shows splash; returning via back_forward or ?skipSplash=1 skips splash AND scrolls accurately to #hash section
       const params = new URLSearchParams(window.location.search);
-      const skipParam = params.get('skipSplash') === '1' || window.location.hash === '#home';
+      const rawHash = (window.location.hash || '').trim();
+      const targetId = rawHash.startsWith('#') ? rawHash.slice(1) : '';
+      const skipParam = params.get('skipSplash') === '1' || (targetId && targetId !== '');
+
+      function jumpToHashExact() {
+        if (!targetId || targetId === 'home') return;
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        try { if (typeof syncStickyTop === 'function') syncStickyTop(); } catch (_) {}
+        const bar1 = document.querySelector('.ctrl-bar');
+        const bar2 = document.querySelector('.hd');
+        const stickyH = (bar1 ? bar1.getBoundingClientRect().height : 0) + (bar2 ? bar2.getBoundingClientRect().height : 0);
+        const offset = Math.max(110, Math.round(stickyH + 10));
+        const y = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - offset);
+        window.scrollTo({ top: y, behavior: 'auto' });
+      }
+
       if (skipParam || (alreadyEntered && navType === 'back_forward')) {
         removeSplashInstant();
+        if (targetId && targetId !== 'home') {
+          requestAnimationFrame(jumpToHashExact);
+          setTimeout(jumpToHashExact, 180);
+          setTimeout(jumpToHashExact, 520);
+          window.addEventListener('load', () => setTimeout(jumpToHashExact, 60), { once: true });
+        }
         return;
       }
 
