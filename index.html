@@ -1018,6 +1018,62 @@
 
   /* ================= ECOSYSTEM APPS ================= */
   .eco-sec { background: var(--surface-tint); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+  /* ================= MULTI-COLOR CATEGORY-WISE COURSE CARDS WITH ANIMATED SVG ART ================= */
+  .c-card {
+    position: relative;
+    transition: transform .26s cubic-bezier(.22,.61,.36,1), box-shadow .26s ease, border-color .26s ease;
+  }
+  .c-card .c-top {
+    position: relative;
+    overflow: hidden;
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+  }
+  .c-card .c-top::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 28%, rgba(255,255,255,.22) 50%, transparent 72%);
+    transform: translateX(-120%);
+    animation: ecoShine 5.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .c-card:nth-child(2n) .c-top::after { animation-delay: 1.1s; }
+  .c-card:nth-child(3n) .c-top::after { animation-delay: 2.2s; }
+  .c-top-badges { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .c-top-art {
+    position: relative; z-index: 2;
+    width: 62px; height: 62px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.28);
+    backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,.18);
+    flex-shrink: 0;
+  }
+  .c-top-art svg { width: 38px; height: 38px; overflow: visible; }
+  .c-card:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(4,34,25,.15); }
+
+  /* 6 distinct vibrant category palettes */
+  .c-card.ct-spoken .c-top  { background: linear-gradient(135deg, #064e3b 0%, #059669 65%, #10b981 100%); }
+  .c-card.ct-tech .c-top    { background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 62%, #06b6d4 100%); }
+  .c-card.ct-edu .c-top     { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 65%, #0891b2 100%); }
+  .c-card.ct-read .c-top    { background: linear-gradient(135deg, #78350f 0%, #d97706 62%, #f59e0b 100%); }
+  .c-card.ct-kids .c-top    { background: linear-gradient(135deg, #581c87 0%, #9333ea 58%, #ec4899 100%); }
+  .c-card.ct-coder .c-top   { background: linear-gradient(135deg, #0f172a 0%, #0e7490 60%, #10b981 100%); }
+
+  .c-card.ct-tech:hover  { border-color: #6366f1; }
+  .c-card.ct-edu:hover   { border-color: #3b82f6; }
+  .c-card.ct-read:hover  { border-color: #f59e0b; }
+  .c-card.ct-kids:hover  { border-color: #d946ef; }
+  .c-card.ct-coder:hover { border-color: #06b6d4; }
+  .c-card.ct-spoken:hover { border-color: #10b981; }
+
   .eco-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .eco-card {
     position: relative; overflow: hidden;
@@ -1555,7 +1611,7 @@
         <a href="#contact"><span class="bn">যোগাযোগ</span><span class="en">Contact</span></a>
         <a href="https://english-spur.github.io/student-review/" target="_blank" rel="noopener noreferrer"><span class="bn">★ স্টুডেন্ট রিভিউ</span><span class="en">★ Student Reviews</span></a>
         <a href="certificate.html" target="_blank" rel="noopener noreferrer"><span class="bn">সার্টিফিকেট পোর্টাল</span><span class="en">Certificates</span></a>
-        <a href="https://english-spur.github.io/Official-Website/Digital%20Store.html" target="_blank" rel="noopener noreferrer"><span class="bn">ডিজিটাল স্টোর</span><span class="en">Digital Store</span></a>
+        <a href="https://english-spur.github.io/Official-Website/Digital%20Store.html" target="_blank" rel="noopener noreferrer"><span class="bn">ডডিজিটাল স্টোর</span><span class="en">Digital Store</span></a>
         <a href="https://english-spur.github.io/Official-Website/career.html" target="_blank" rel="noopener noreferrer"><span class="bn">ক্যারিয়ার</span><span class="en">Career</span></a>
         <a href="https://english-spur.github.io/Official-Website/whgroup.html" target="_blank" rel="noopener noreferrer"><span class="bn">হোয়াটসঅ্যাপ কমিউনিটি</span><span class="en">WhatsApp Community</span></a>
         <a href="https://english-spur.github.io/admission-site/" target="_blank" rel="noopener noreferrer" class="btn gold">
@@ -1645,7 +1701,7 @@
               <div class="why-list" id="whyList">
                 <button type="button" class="why-item active" data-why-idx="0"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="w-txt"><span class="bn">লাইভ অনলাইন ইন্টারঅ্যাক্টিভ ক্লাস</span><span class="en">Live Online Interactive Classes</span></span></button>
                 <button type="button" class="why-item" data-why-idx="1"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="w-txt"><span class="bn">ক্লাস রেকর্ডিং পাওয়ার সুবিধা</span><span class="en">Class Recording Access</span></span></button>
-                <button type="button" class="why-item" data-why-idx="2"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="w-txt"><span class="bn">ইংলিশ স্পার ইনস্টিটিউট ডিজিটাল লাইব্রেরির সুবিধা</span><span class="en">English Spur Institute Digital Library Access</span></span></button>
+                <button type="button" class="why-item" data-why-idx="2"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="w-txt"><span class="bn">ইংলিশ স্পার ইনস্টিটিউট ডডিজিটাল লাইব্রেরির সুবিধা</span><span class="en">English Spur Institute Digital Library Access</span></span></button>
                 <button type="button" class="why-item" data-why-idx="3"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="w-txt"><span class="bn">ফ্রি স্টাডি মেটেরিয়াল পাওয়ার সুবিধা</span><span class="en">Free Study Materials</span></span></button>
                 <button type="button" class="why-item" data-why-idx="4"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="w-txt"><span class="bn">গ্রুপ ক্লাস এবং একক ক্লাসের ব্যবস্থা</span><span class="en">Group &amp; 1-on-1 Classes</span></span></button>
                 <button type="button" class="why-item" data-why-idx="5"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="w-txt"><span class="bn">৬+ বছরের অভিজ্ঞতায় ৪,০০০+ অনলাইন ক্লাস</span><span class="en">6+ Years &amp; 4,000+ Live Online Classes</span></span></button>
@@ -1690,7 +1746,7 @@
               </a>
               <a class="nb-row c3" href="https://english-spur.github.io/Official-Website/Digital%20Store.html" target="_blank" rel="noopener noreferrer">
                 <div class="nb-d"><b>03</b><small>SHOP</small></div>
-                <p><span class="bn">ডিজিটাল অ্যাসেট স্টোর</span><span class="en">Digital Asset Store</span><small><span class="bn">ই-বুক ও স্টাডি মেটেরিয়াল স্বল্প মূল্যে</span><span class="en">E-books &amp; practical study packs</span></small></p>
+                <p><span class="bn">ডডিজিটাল অ্যাসেট স্টোর</span><span class="en">Digital Asset Store</span><small><span class="bn">ই-বুক ও স্টাডি মেটেরিয়াল স্বল্প মূল্যে</span><span class="en">E-books &amp; practical study packs</span></small></p>
                 <span class="nb-link"><span class="bn">যান →</span><span class="en">Visit →</span></span>
               </a>
               <a class="nb-row c4" href="certificate.html" target="_blank" rel="noopener noreferrer">
@@ -1767,7 +1823,7 @@
               </div>
               <div class="cta-box b">
                 <div class="cta-copy">
-                  <h3>🛒 <span class="bn">ডিজিটাল অ্যাসেট স্টোর</span><span class="en">Digital Asset Store</span></h3>
+                  <h3>🛒 <span class="bn">ডডিজিটাল অ্যাসেট স্টোর</span><span class="en">Digital Asset Store</span></h3>
                   <p><span class="bn">ই-বুক ও স্টাডি মেটেরিয়াল স্বল্প মূল্যে ডাউনলোড করুন।</span><span class="en">Download E-books &amp; practical study materials anytime.</span></p>
                 </div>
                 <a href="https://english-spur.github.io/Official-Website/Digital%20Store.html" target="_blank" rel="noopener noreferrer" class="btn gold" style="align-self:flex-start;">
@@ -2723,7 +2779,7 @@
       const items = [
         { bn: 'লাইভ অনলাইন ইন্টারঅ্যাক্টিভ ক্লাস', en: 'Live Online Interactive Classes' },
         { bn: 'ক্লাস রেকর্ডিং পাওয়ার সুবিধা', en: 'Class Recording Access' },
-        { bn: 'ইংলিশ স্পার ইনস্টিটিউট ডিজিটাল লাইব্রেরির সুবিধা', en: 'English Spur Institute Digital Library Access' },
+        { bn: 'ইংলিশ স্পার ইনস্টিটিউট ডডিজিটাল লাইব্রেরির সুবিধা', en: 'English Spur Institute Digital Library Access' },
         { bn: 'ফ্রি স্টাডি মেটেরিয়াল পাওয়ার সুবিধা', en: 'Free Study Materials' },
         { bn: 'গ্রুপ ক্লাস এবং একক ক্লাসের ব্যবস্থা', en: 'Group & 1-on-1 Classes' },
         { bn: '৬+ বছরের অভিজ্ঞতায় ৪,০০০+ অনলাইন ক্লাস', en: '6+ Years & 4,000+ Live Online Classes' },
@@ -3053,11 +3109,49 @@
           appId: "1:941423630401:web:c6b0b179f9a0ee1c49cec0"
         });
         const db = firebase.firestore();
+        function getCourseVisual(title, audience) {
+          const t = String((title || '') + ' ' + (audience || '')).toLowerCase();
+          if (t.includes('vibe') || t.includes('coder')) {
+            return {
+              cls: 'ct-coder',
+              svg: `<svg class="ea-float" viewBox="0 0 40 40" fill="none"><rect x="4" y="7" width="32" height="24" rx="4" fill="rgba(255,255,255,.16)" stroke="#67e8f9" stroke-width="2"/><path d="M14 16 l-5 4 5 4 M26 16 l5 4 -5 4 M22 14 l-4 12" stroke="#fde047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 34 h12" stroke="#86efac" stroke-width="2.2" stroke-linecap="round"/></svg>`
+            };
+          }
+          if (t.includes('ai') || t.includes('computer') || t.includes('tech')) {
+            return {
+              cls: 'ct-tech',
+              svg: `<svg class="ea-spin" style="animation-duration:10s;" viewBox="0 0 40 40" fill="none"><rect x="11" y="11" width="18" height="18" rx="4" fill="#fde047" stroke="#fff" stroke-width="1.8"/><path d="M20 3 v6 M20 31 v6 M3 20 h6 M31 20 h6 M9 9 l4 4 M27 27 l4 4 M31 9 l-4 4 M13 27 l-4 4" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="20" r="4.5" fill="#4f46e5"/></svg>`
+            };
+          }
+          if (t.includes('educator') || t.includes('digital skill') || t.includes('teacher')) {
+            return {
+              cls: 'ct-edu',
+              svg: `<svg class="ea-tilt" viewBox="0 0 40 40" fill="none"><rect x="6" y="7" width="28" height="20" rx="3" fill="#dbeafe" stroke="#fff" stroke-width="1.8"/><path d="M12 19 l5-5 4 4 7-7" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 27 v7 M14 34 h12" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/></svg>`
+            };
+          }
+          if (t.includes('reading') || t.includes('grammar') || t.includes('writing') || t.includes('champ')) {
+            return {
+              cls: 'ct-read',
+              svg: `<svg class="ea-float" viewBox="0 0 40 40" fill="none"><path d="M6 11 Q13 8 20 12 Q27 8 34 11 V29 Q27 26 20 30 Q13 26 6 29 Z" fill="#fef3c7" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M20 12 V30" stroke="#b45309" stroke-width="2"/><path d="M10 17 h6 M10 21 h6 M24 17 h6 M24 21 h6" stroke="#d97706" stroke-width="1.6" stroke-linecap="round"/></svg>`
+            };
+          }
+          if (t.includes('kid')) {
+            return {
+              cls: 'ct-kids',
+              svg: `<svg class="ea-beat" viewBox="0 0 40 40" fill="none"><polygon points="20,4 24.5,14.5 36,15.5 27,23 29.8,34 20,28 10.2,34 13,23 4,15.5 15.5,14.5" fill="#fde047" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="19" r="3" fill="#ec4899"/></svg>`
+            };
+          }
+          return {
+            cls: 'ct-spoken',
+            svg: `<svg viewBox="0 0 40 40" fill="none"><rect class="eq-bar b1" x="8" y="13" width="4.5" height="20" rx="2.2" fill="#fde047"/><rect class="eq-bar b2" x="15.5" y="7" width="4.5" height="26" rx="2.2" fill="#86efac"/><rect class="eq-bar b3" x="23" y="11" width="4.5" height="22" rx="2.2" fill="#ffffff"/><rect class="eq-bar b4" x="30.5" y="16" width="4.5" height="17" rx="2.2" fill="#fde047"/></svg>`
+          };
+        }
         db.collection('courses').orderBy('createdAt', 'desc').get().then(snap => {
           if (snap.empty) return;
           document.getElementById('coursesGrid').innerHTML = snap.docs.map(d => {
             const c = d.data();
-            return `<article class="c-card"><div class="c-top"><span class="c-aud">${esc(c.audience||'COURSE')}</span>${c.isNew?'<span class="c-new">NEW</span>':''}</div><div class="c-bd"><h3>${esc(c.title)}</h3><a href="${esc(c.link||'https://english-spur.github.io/admission-site/')}" target="_blank" rel="noopener noreferrer" class="btn sm" style="margin-top:auto;"><span class="bn">বিস্তারিত দেখুন →</span><span class="en">View Details →</span></a></div></article>`;
+            const vis = getCourseVisual(c.title, c.audience);
+            return `<article class="c-card ${vis.cls}"><div class="c-top"><div class="c-top-badges"><span class="c-aud">${esc(c.audience||'COURSE')}</span>${c.isNew?'<span class="c-new">NEW</span>':''}</div><div class="c-top-art" aria-hidden="true">${vis.svg}</div></div><div class="c-bd"><h3>${esc(c.title)}</h3><a href="${esc(c.link||'https://english-spur.github.io/admission-site/')}" target="_blank" rel="noopener noreferrer" class="btn sm" style="margin-top:auto;"><span class="bn">বিস্তারিত দেখুন →</span><span class="en">View Details →</span></a></div></article>`;
           }).join('');
         }).catch(() => {});
         function renderGalleryDocs(docs) {
