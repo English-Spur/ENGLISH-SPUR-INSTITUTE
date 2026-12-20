@@ -600,11 +600,17 @@
     position: fixed; left: 0; top: 0; z-index: 82;
     width: 300px; height: 300px; border-radius: 50%;
     pointer-events: none;
-    background: radial-gradient(circle, rgba(246, 217, 124, 0.16) 0%, rgba(16, 185, 129, 0.10) 40%, transparent 72%);
+    background: radial-gradient(circle, rgba(246, 217, 124, 0.18) 0%, rgba(16, 185, 129, 0.12) 40%, transparent 72%);
     transform: translate3d(-500px, -500px, 0);
-    transition: opacity .45s ease;
+    transition: opacity .45s ease, background .4s ease;
     will-change: transform;
     opacity: 0;
+  }
+  .es-aura.aura-blue {
+    background: radial-gradient(circle, rgba(125, 211, 252, 0.22) 0%, rgba(37, 99, 235, 0.14) 42%, transparent 72%);
+  }
+  .es-aura.aura-rose {
+    background: radial-gradient(circle, rgba(254, 215, 170, 0.22) 0%, rgba(244, 63, 94, 0.13) 42%, transparent 72%);
   }
   .es-aura.active { opacity: 1; }
   @media (max-width: 680px) {
@@ -1115,11 +1121,11 @@
 
         <div style="position:relative;">
           <button type="button" class="cb-pill" id="compBtn">✨ <span class="bn">অবতার</span><span class="en">Avatar</span></button>
-          <div class="theme-dd" id="compMenu" style="width:176px;">
-            <button type="button" data-comp-pick="aura">✨ আলোর আভা (Aura)</button>
+          <div class="theme-dd" id="compMenu" style="width:190px;">
+            <button type="button" data-comp-pick="aura">✨ গোল্ডেন আভা (Gold)</button>
+            <button type="button" data-comp-pick="aura-blue">🔵 রয়্যাল ব্লু আভা (Blue)</button>
+            <button type="button" data-comp-pick="aura-rose">🌸 রোজ-গোল্ড আভা (Rose)</button>
             <button type="button" data-comp-pick="butterfly">🦋 প্রজাপতি (Butterfly)</button>
-            <button type="button" data-comp-pick="firefly">💫 জোনাকি (Firefly)</button>
-            <button type="button" data-comp-pick="quill">🪶 পালকের কলম (Quill)</button>
             <button type="button" data-comp-pick="leaf">🍃 সবুজ পাতা (Leaf)</button>
             <button type="button" data-comp-pick="off" style="border-top:1px solid #e2e8f0;margin-top:2px;padding-top:9px;color:#64748b;">✕ বন্ধ রাখুন (Off)</button>
           </div>
@@ -1201,10 +1207,10 @@
         <div class="dr-lang" style="flex-direction:column; align-items:flex-start; gap:8px;">
           <span>✨ <span class="bn">অবতার / Avatar</span><span class="en">Avatar / অবতার</span></span>
           <div class="dr-lang-btns" style="flex-wrap:wrap; width:100%;">
-            <button type="button" class="dr-lang-btn" data-comp-pick="aura">✨ আভা</button>
+            <button type="button" class="dr-lang-btn" data-comp-pick="aura">✨ গোল্ড</button>
+            <button type="button" class="dr-lang-btn" data-comp-pick="aura-blue">🔵 ব্লু</button>
+            <button type="button" class="dr-lang-btn" data-comp-pick="aura-rose">🌸 রোজ</button>
             <button type="button" class="dr-lang-btn" data-comp-pick="butterfly">🦋 প্রজাপতি</button>
-            <button type="button" class="dr-lang-btn" data-comp-pick="firefly">💫 জোনাকি</button>
-            <button type="button" class="dr-lang-btn" data-comp-pick="quill">🪶 কলম</button>
             <button type="button" class="dr-lang-btn" data-comp-pick="leaf">🍃 পাতা</button>
             <button type="button" class="dr-lang-btn" data-comp-pick="off">✕ বন্ধ</button>
           </div>
@@ -1753,6 +1759,9 @@
           </div>
           <div class="ft-bot">
             <span>© 2026 English Spur Institute. All Rights Reserved.</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(16,185,129,0.14);border:1px solid rgba(212,175,55,0.45);color:#fef08a;font-weight:700;">
+              👁 <span class="bn">মোট ভিজিটর:</span><span class="en">Total Visitors:</span> <b id="visitCount">—</b>
+            </span>
             <span>Created with ❤️ by <a href="https://english-spur.github.io/sovan-portfolio/" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);font-weight:700;">Sovan Kapri</a></span>
           </div>
         </div>
@@ -1885,97 +1894,6 @@
         <circle cx="74.4" cy="14.7" r="1.35" fill="#18181b"/>
       </svg>
 
-      <!-- 3. Realistic 3D Bioluminescent Firefly Avatar -->
-      <svg id="avFirefly" viewBox="0 0 96 96" width="68" height="68" style="display:none;overflow:visible;" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="ffAura3d" cx="50%" cy="62%" r="46%">
-            <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.95"/>
-            <stop offset="28%" stop-color="#bef264" stop-opacity="0.65"/>
-            <stop offset="62%" stop-color="#10b981" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="ffLantern" cx="50%" cy="45%" r="55%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="45%" stop-color="#fde047"/>
-            <stop offset="100%" stop-color="#65a30d"/>
-          </radialGradient>
-          <linearGradient id="ffShell" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#1e1b18"/>
-            <stop offset="45%" stop-color="#574537"/>
-            <stop offset="100%" stop-color="#171412"/>
-          </linearGradient>
-          <linearGradient id="ffWing" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.68"/>
-            <stop offset="60%" stop-color="#d9f99d" stop-opacity="0.26"/>
-            <stop offset="100%" stop-color="#fef08a" stop-opacity="0.1"/>
-          </linearGradient>
-        </defs>
-        <!-- Warm pulsing bioluminescent halo -->
-        <circle class="ff-core" cx="48" cy="62" r="32" fill="url(#ffAura3d)"/>
-        <!-- Delicate legs -->
-        <g stroke="#292524" stroke-width="1.2" fill="none" stroke-linecap="round">
-          <path d="M44 38 L35 34 L31 38"/><path d="M52 38 L61 34 L65 38"/>
-          <path d="M43 45 L33 47 L29 53"/><path d="M53 45 L63 47 L67 53"/>
-          <path d="M44 52 L36 60 L33 67"/><path d="M52 52 L60 60 L63 67"/>
-        </g>
-        <!-- Translucent veined upper & lower wings -->
-        <g>
-          <path d="M46 39 C34 26, 12 20, 10 31 C9 40, 25 46, 46 43 Z" fill="url(#ffWing)" stroke="rgba(255,255,255,0.65)" stroke-width="0.9"/>
-          <path d="M46 41 C32 34, 21 31, 13 31 M44 42 C31 40, 21 39, 14 38" stroke="rgba(255,255,255,0.45)" stroke-width="0.6" fill="none"/>
-          <path d="M50 39 C62 26, 84 20, 86 31 C87 40, 71 46, 50 43 Z" fill="url(#ffWing)" stroke="rgba(255,255,255,0.65)" stroke-width="0.9"/>
-          <path d="M50 41 C64 34, 75 31, 83 31 M52 42 C65 40, 75 39, 82 38" stroke="rgba(255,255,255,0.45)" stroke-width="0.6" fill="none"/>
-        </g>
-        <!-- Sculpted bronze-black segmented body -->
-        <ellipse cx="48" cy="48" rx="6.2" ry="15" fill="url(#ffShell)"/>
-        <path d="M42.5 44 Q48 46.5 53.5 44 M42.2 50 Q48 52.5 53.8 50" stroke="#0c0a09" stroke-width="1" fill="none" opacity="0.7"/>
-        <!-- Glowing realistic lantern tail segments -->
-        <path d="M42.4 55 Q48 57 53.6 55 C54.2 63, 51.5 68, 48 69 C44.5 68, 41.8 63, 42.4 55 Z" fill="url(#ffLantern)" class="ff-core"/>
-        <ellipse cx="48" cy="36" rx="5.6" ry="5" fill="#7c2d12" stroke="#1c1917" stroke-width="0.8"/>
-        <circle cx="48" cy="31" r="3.4" fill="#1c1917"/>
-        <circle cx="46" cy="30.2" r="1.2" fill="#09090b"/><circle cx="50" cy="30.2" r="1.2" fill="#09090b"/>
-        <!-- Curved fine antennae -->
-        <path d="M46.5 28 C42 21, 36 18, 31 17 M49.5 28 C54 21, 60 18, 65 17" stroke="#1c1917" stroke-width="1" fill="none" stroke-linecap="round"/>
-      </svg>
-
-      <!-- 4. Realistic 3D Gold-Emerald Calligraphy Quill Avatar -->
-      <svg id="avQuill" viewBox="0 0 96 96" width="72" height="72" style="display:none;overflow:visible;" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="qVaneL" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fef9c3"/>
-            <stop offset="40%" stop-color="#eab308"/>
-            <stop offset="80%" stop-color="#059669"/>
-            <stop offset="100%" stop-color="#064e3b"/>
-          </linearGradient>
-          <linearGradient id="qVaneR" x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="32%" stop-color="#fde047"/>
-            <stop offset="76%" stop-color="#10b981"/>
-            <stop offset="100%" stop-color="#022c22"/>
-          </linearGradient>
-          <linearGradient id="qNib" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fef08a"/>
-            <stop offset="50%" stop-color="#b45309"/>
-            <stop offset="100%" stop-color="#78350f"/>
-          </linearGradient>
-        </defs>
-        <!-- Left & Right Natural Sculpted Feather Vane with delicate notch -->
-        <path d="M80 12 C56 12, 34 26, 26 52 L29 53 C30 49, 34 45, 37 42 L31 58 L35 59 C46 42, 64 26, 80 12 Z" fill="url(#qVaneL)" stroke="#064e3b" stroke-width="0.6"/>
-        <path d="M80 12 C69 30, 56 50, 36 62 L38 56 C44 50, 51 44, 57 38 L42 59 L34 65 C44 65, 62 56, 73 36 C71 38, 67 40, 64 41 C72 32, 78 22, 80 12 Z" fill="url(#qVaneR)" stroke="#064e3b" stroke-width="0.6"/>
-        <!-- Fine layered feather barb lines -->
-        <g stroke="#fffbeb" stroke-width="0.7" opacity="0.58" stroke-linecap="round">
-          <path d="M68 22 L54 19 M62 28 L46 25 M55 35 L39 33 M48 43 L33 41 M41 51 L29 50"/>
-          <path d="M66 26 L73 32 M59 34 L67 40 M51 43 L60 48 M44 51 L53 56 M38 57 L45 61"/>
-        </g>
-        <!-- Curved Ivory-Gold Central Shaft (Rachis) -->
-        <path d="M80 12 C60 32, 42 50, 24 72" stroke="#fef3c7" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-        <path d="M80 12 C60 32, 42 50, 24 72" stroke="#78350f" stroke-width="0.7" fill="none" stroke-linecap="round" opacity="0.55"/>
-        <!-- Precision Metallic Brass Calligraphy Nib -->
-        <path d="M27 68 L11 86 L21 81 L29 73 Z" fill="url(#qNib)" stroke="#451a03" stroke-width="0.8"/>
-        <line x1="11" y1="86" x2="22" y2="75" stroke="#451a03" stroke-width="0.9"/>
-        <circle cx="22.5" cy="74.5" r="1.3" fill="#451a03"/>
-        <circle cx="11" cy="86" r="1.2" fill="#fef08a"/>
-      </svg>
-
       <!-- 5. Realistic 3D Emerald Dewdrop Leaf Avatar -->
       <svg id="avLeaf" viewBox="0 0 96 96" width="68" height="68" style="display:none;overflow:visible;" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -2094,14 +2012,34 @@
     if (savedLang === 'en' || savedLang === 'bn') document.body.setAttribute('data-lang', savedLang);
     let audioEl = null;
     let audioLang = document.body.getAttribute('data-lang') === 'en' ? 'en' : 'bn';
-    const AUDIO_BN = 'english-spur-guide-bn.mp3';
-    const AUDIO_EN = 'english-spur-guide-en.mp3';
+    let currentAudioSec = 'home';
+    let autoGuideEnabled = lsGet('es_auto_audio') !== '0';
+    let audioUnlocked = false;
+    let userPausedAudio = false;
+
+    const SEC_AUDIO_MAP = {
+      home:      'sec_home',
+      'why-us':  'sec_why',
+      notices:   'sec_notices',
+      courses:   'sec_courses',
+      ecosystem: 'sec_ecosystem',
+      portfolio: 'sec_portfolio',
+      demo:      'sec_demo',
+      gallery:   'sec_gallery',
+      donation:  'sec_donation',
+      contact:   'sec_contact'
+    };
+
+    function getSecAudioSrc(secId, lang) {
+      const base = SEC_AUDIO_MAP[secId] || 'sec_home';
+      return 'audio/' + base + '_' + (lang === 'en' ? 'en' : 'bn') + '.wav';
+    }
 
     function ensureAudio() {
       if (!audioEl) {
         audioEl = document.createElement('audio');
-        audioEl.preload = 'none';
-        audioEl.src = audioLang === 'en' ? AUDIO_EN : AUDIO_BN;
+        audioEl.preload = 'auto';
+        audioEl.src = getSecAudioSrc(currentAudioSec, audioLang);
         document.body.appendChild(audioEl);
         audioEl.addEventListener('play', syncAudio);
         audioEl.addEventListener('pause', syncAudio);
@@ -2109,30 +2047,60 @@
       }
       return audioEl;
     }
+
     function syncAudio() {
       const playing = audioEl && !audioEl.paused && !audioEl.ended;
-      document.getElementById('audioIcon').textContent = playing ? '⏸' : '🔊';
-      document.getElementById('audioLbl').textContent = playing ? (audioLang === 'en' ? 'Pause' : 'থামান') : (audioLang === 'en' ? 'Guide' : 'গাইড');
+      document.getElementById('audioIcon').textContent = playing ? '⏸' : (autoGuideEnabled ? '🔊' : '🔇');
+      document.getElementById('audioLbl').textContent = playing
+        ? (audioLang === 'en' ? 'Pause' : 'থামান')
+        : (audioLang === 'en' ? 'Guide' : 'গাইড');
       document.getElementById('audioBnBtn').classList.toggle('active', audioLang === 'bn');
       document.getElementById('audioEnBtn').classList.toggle('active', audioLang === 'en');
     }
-    function playAudio(lang) {
+
+    function playAudio(lang, secId, isAuto) {
+      if (isAuto && (!autoGuideEnabled || userPausedAudio || !audioUnlocked)) return;
       const el = ensureAudio();
-      if (audioLang !== lang) {
-        audioLang = lang; el.pause(); el.src = lang === 'en' ? AUDIO_EN : AUDIO_BN;
+      const targetSec = secId && SEC_AUDIO_MAP[secId] ? secId : currentAudioSec;
+      const nextSrc = getSecAudioSrc(targetSec, lang);
+      const changed = (audioLang !== lang) || (currentAudioSec !== targetSec) || !el.getAttribute('data-src') || el.getAttribute('data-src') !== nextSrc;
+      audioLang = lang;
+      currentAudioSec = targetSec;
+      if (changed) {
+        el.pause();
+        el.src = nextSrc;
+        el.setAttribute('data-src', nextSrc);
         try { el.currentTime = 0; } catch (_) {}
       }
-      el.play().then(syncAudio).catch(() => {
-        toast(lang === 'en' ? 'Place english-spur-guide-en.mp3 alongside HTML to play' : 'অডিও চালাতে একই ফোল্ডারে english-spur-guide-bn.mp3 রাখুন');
+      el.play().then(() => { audioUnlocked = true; syncAudio(); }).catch(() => {
+        if (!isAuto) toast(lang === 'en' ? 'Place audio/' + SEC_AUDIO_MAP[targetSec] + '_en.wav to play' : 'অডিও চালাতে audio/' + SEC_AUDIO_MAP[targetSec] + '_bn.wav ফাইল রাখুন');
       });
       syncAudio();
     }
+
     document.getElementById('audioToggleBtn').addEventListener('click', () => {
+      audioUnlocked = true;
       const el = ensureAudio();
-      if (el.paused) playAudio(audioLang); else { el.pause(); syncAudio(); }
+      if (el.paused) {
+        userPausedAudio = false;
+        autoGuideEnabled = true;
+        lsSet('es_auto_audio', '1');
+        playAudio(audioLang, currentAudioSec, false);
+      } else {
+        userPausedAudio = true;
+        el.pause();
+        syncAudio();
+      }
     });
-    document.getElementById('audioBnBtn').addEventListener('click', () => playAudio('bn'));
-    document.getElementById('audioEnBtn').addEventListener('click', () => playAudio('en'));
+    document.getElementById('audioBnBtn').addEventListener('click', () => {
+      audioUnlocked = true; userPausedAudio = false;
+      playAudio('bn', currentAudioSec, false);
+    });
+    document.getElementById('audioEnBtn').addEventListener('click', () => {
+      audioUnlocked = true; userPausedAudio = false;
+      playAudio('en', currentAudioSec, false);
+    });
+
     function syncLangBtns() {
       const cur = document.body.getAttribute('data-lang') === 'en' ? 'en' : 'bn';
       document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.toggle('active', b.getAttribute('data-set-lang') === cur));
@@ -2141,8 +2109,8 @@
       document.body.setAttribute('data-lang', next); lsSet('es_lang', next);
       syncLangBtns();
       if (window.__refreshWhyLang) window.__refreshWhyLang();
-      if (audioEl && !audioEl.paused) playAudio(next);
-      else { audioLang = next; if (audioEl) audioEl.src = next === 'en' ? AUDIO_EN : AUDIO_BN; syncAudio(); }
+      if (audioEl && !audioEl.paused) playAudio(next, currentAudioSec, false);
+      else { audioLang = next; if (audioEl) { audioEl.src = getSecAudioSrc(currentAudioSec, next); audioEl.setAttribute('data-src', getSecAudioSrc(currentAudioSec, next)); } syncAudio(); }
     }
     document.getElementById('langBtn').addEventListener('click', () => {
       setLanguage(document.body.getAttribute('data-lang') === 'bn' ? 'en' : 'bn');
@@ -2154,6 +2122,28 @@
         toast(next === 'bn' ? 'ভাষা: বাংলা' : 'Language: English');
       });
     });
+
+    // Automatic Section-Wise Audio Guide Trigger (IntersectionObserver works on Mobile, Tablet & Desktop!)
+    (function initSectionAudioObserver() {
+      if (!('IntersectionObserver' in window)) return;
+      const secs = Array.from(document.querySelectorAll('main section[id]')).filter(s => SEC_AUDIO_MAP[s.id]);
+      let secTimer = null;
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+            const id = entry.target.id;
+            if (id !== currentAudioSec) {
+              clearTimeout(secTimer);
+              secTimer = setTimeout(() => {
+                currentAudioSec = id;
+                playAudio(audioLang, id, true);
+              }, 320);
+            }
+          }
+        });
+      }, { threshold: [0.35, 0.55] });
+      secs.forEach(s => io.observe(s));
+    })();
     syncLangBtns();
     syncAudio();
 
@@ -2193,7 +2183,7 @@
 
       function closeSplash(withAudio) {
         ssSet('es_splash_done', '1');
-        if (withAudio) playAudio(document.body.getAttribute('data-lang') === 'en' ? 'en' : 'bn');
+        if (withAudio) { audioUnlocked = true; userPausedAudio = false; playAudio(document.body.getAttribute('data-lang') === 'en' ? 'en' : 'bn', 'home', false); }
         sp.classList.add('hide');
         setTimeout(removeSplashInstant, 550);
       }
@@ -2282,6 +2272,7 @@
       });
     }
     function applyCompanion(mode) {
+      if (mode === 'firefly' || mode === 'quill') mode = 'aura';
       syncCompBtns(mode);
       window.__compMode = mode;
       const aura = document.getElementById('esAura');
@@ -2289,15 +2280,18 @@
       const bfSh = document.getElementById('bfShadow');
       const avMap = {
         butterfly: document.getElementById('avButterfly'),
-        firefly: document.getElementById('avFirefly'),
-        quill: document.getElementById('avQuill'),
         leaf: document.getElementById('avLeaf')
       };
       Object.values(avMap).forEach(el => { if (el) el.style.display = 'none'; });
-      const isObj = ['butterfly', 'firefly', 'quill', 'leaf'].includes(mode);
+      const isAura = mode === 'aura' || mode === 'aura-blue' || mode === 'aura-rose';
+      const isObj = mode === 'butterfly' || mode === 'leaf';
       if (bfWrap) bfWrap.classList.toggle('comp-hidden', !isObj);
       if (bfSh) bfSh.classList.toggle('comp-hidden', mode !== 'butterfly');
-      if (aura) aura.classList.toggle('comp-hidden', mode !== 'aura');
+      if (aura) {
+        aura.classList.toggle('comp-hidden', !isAura);
+        aura.classList.toggle('aura-blue', mode === 'aura-blue');
+        aura.classList.toggle('aura-rose', mode === 'aura-rose');
+      }
       if (isObj && avMap[mode]) avMap[mode].style.display = 'block';
     }
     applyCompanion(window.__compMode);
@@ -2399,7 +2393,7 @@
         const bodyScale = (0.94 + altitude * 0.16).toFixed(3);
         bf.style.transform = `translate3d(${(x - 41).toFixed(1)}px, ${(y - 34).toFixed(1)}px, 0)`;
         const cm = window.__compMode;
-        const rot = cm === 'quill' ? (-18 + Math.sin(now * 0.004) * 8) : cm === 'leaf' ? (Math.sin(now * 0.003) * 28) : heading;
+        const rot = cm === 'leaf' ? (Math.sin(now * 0.003) * 28) : heading;
         inner.style.transform = `rotate(${rot.toFixed(1)}deg) scale(${bodyScale})`;
 
         // Dynamic altitude shadow for real 3D depth
@@ -2574,6 +2568,35 @@
             return `<button type="button" class="gal-card" onclick="openLx('${si}','${st.replace(/'/g,"\\'")}','${sv}')"><div class="ph"><img src="${si}" loading="lazy" alt="${st}" /></div><div class="cap">${st}</div></button>`;
           }).join('');
         }).catch(() => {});
+      } catch (_) {}
+    })();
+
+    // ---- REAL-TIME FIREBASE VISITOR COUNTER (site_stats/visits) ----
+    (function initVisitorTracker() {
+      const el = document.getElementById('visitCount');
+      if (!el || typeof firebase === 'undefined') return;
+      try {
+        const dbv = firebase.firestore();
+        const ref = dbv.collection('site_stats').doc('visits');
+        const countedKey = 'es_visit_counted';
+        let alreadyCounted = false;
+        try { alreadyCounted = sessionStorage.getItem(countedKey) === '1'; } catch (_) {}
+
+        function renderCount(n) {
+          if (typeof n === 'number' && !isNaN(n)) el.textContent = n.toLocaleString('en-IN');
+        }
+
+        if (!alreadyCounted) {
+          ref.set({ count: firebase.firestore.FieldValue.increment(1), updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+            .then(() => { try { sessionStorage.setItem(countedKey, '1'); } catch (_) {} })
+            .catch(() => {});
+        }
+        ref.onSnapshot(doc => {
+          if (doc.exists && doc.data()) renderCount(doc.data().count);
+        }, () => {
+          // Graceful local fallback if Firestore rules block site_stats
+          ref.get().then(d => { if (d.exists && d.data()) renderCount(d.data().count); }).catch(() => {});
+        });
       } catch (_) {}
     })();
   </script>
